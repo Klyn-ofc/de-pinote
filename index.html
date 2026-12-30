@@ -230,10 +230,7 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;touch-action:none;position:
 .rotate-hint .rh-go{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#2a1c02;border:0}
 .rotate-hint .rh-stay{background:transparent;color:#fde68a}
 @media(orientation:portrait) and (pointer:coarse){
-  .rotate-hint.show{display:flex;flex-wrap:wrap}
-  .rotate-hint p{flex:1 1 calc(100% - 46px);min-width:0}
-  .rotate-hint .rh-btns{flex:1 1 100%}
-  .rotate-hint .rh-btns button{flex:1 1 0;min-width:0;padding:0 10px}
+  .rotate-hint.show{display:flex}
 }
 .info{margin-top:26px}
 @media(max-width:560px){
@@ -326,9 +323,9 @@ body.overlay-open #gameScreen:fullscreen .controls{opacity:0;pointer-events:none
   <header class="hero">
     <div class="kicker"><span class="dot"></span>Corrida 3D no navegador · sem instalar nada</div>
     <h1>De <span class="hl">Pinote</span></h1>
-    <p>Você pilota o <strong>carro padrão</strong> pela cidade completa, já largando na chuva: sol e ciclo dia/noite, clima mudando durante a corrida, neon refletindo no asfalto e curvas amplas pra manter a velocidade — sem nitro ele já passa dos 230 km/h nos trechos abertos; o nitro é o pico extra. Vire o celular deitado e corra em <strong>paisagem</strong> — ou jogue assim mesmo.</p>
+    <p>Você pilota o <strong>Civicão 2000</strong> com body kit pela cidade completa: sol e ciclo dia/noite, clima mudando durante a corrida, neon refletindo no asfalto e curvas amplas pra manter a velocidade — sem nitro ele já passa dos 230 km/h nos trechos abertos; o nitro é o pico extra. Vire o celular deitado e corra em <strong>paisagem</strong> — ou jogue assim mesmo.</p>
     <div class="stats">
-      <span class="stat-chip"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 15.5 6 9.8A2 2 0 0 1 7.9 8.3h8.2A2 2 0 0 1 18 9.8l1.5 5.7"/><path d="M3.5 15.5h17V19h-2.4M3.5 19h2.4"/><circle cx="7.6" cy="17.7" r="1.7"/><circle cx="16.4" cy="17.7" r="1.7"/><path d="M9.3 17.7h5.4"/></svg></span><b>Carro padrão</b>&nbsp;original</span>
+      <span class="stat-chip"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 15.5 6 9.8A2 2 0 0 1 7.9 8.3h8.2A2 2 0 0 1 18 9.8l1.5 5.7"/><path d="M3.5 15.5h17V19h-2.4M3.5 19h2.4"/><circle cx="7.6" cy="17.7" r="1.7"/><circle cx="16.4" cy="17.7" r="1.7"/><path d="M9.3 17.7h5.4"/></svg></span><b>Civicão 2000</b>&nbsp;body kit</span>
       <span class="stat-chip"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M18.5 10v4"/></svg></span>modo <b>paisagem</b></span>
       <span class="stat-chip record-chip"><span class="ic"><svg class="icn fill" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></span><span id="recordChip">recorde da sessão: <b>0 pts</b></span></span>
     </div>
@@ -383,8 +380,8 @@ body.overlay-open #gameScreen:fullscreen .controls{opacity:0;pointer-events:none
     <h3>Como correr</h3>
     <div class="how-grid">
       <div class="how-item"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M18.5 10v4"/></svg></span><div><strong>Modo paisagem:</strong> toque em <strong>Paisagem</strong> pra entrar em tela cheia com o celular deitado. Se o navegador não travar a orientação, é só girar o aparelho — a corrida se ajusta sozinha, sem perder a partida.</div></div>
-      <div class="how-item"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 15.5 6 9.8A2 2 0 0 1 7.9 8.3h8.2A2 2 0 0 1 18 9.8l1.5 5.7"/><path d="M3.5 15.5h17V19h-2.4M3.5 19h2.4"/><circle cx="7.6" cy="17.7" r="1.7"/><circle cx="16.4" cy="17.7" r="1.7"/><path d="M9.3 17.7h5.4"/></svg></span><div><strong>No celular:</strong> segure o botão verde <strong>Acelera</strong> pra andar (soltou, o carro reduz no freio motor), os botões laterais pra dirigir, <strong>Freio</strong> pra ajustar antes da curva e <strong>Nitro</strong> pra soltar fogo. No <strong>Drift</strong>, entre virando pra dentro e depois <strong>contraesterce</strong> (vire pro lado contrário) pra segurar o carro de lado sem rodar.</div></div>
-      <div class="how-item"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10.5" rx="2"/><path d="M6 10.5h.01M10 10.5h.01M14 10.5h.01M18 10.5h.01M7.5 14.5h9"/></svg></span><div><strong>No PC:</strong> segure <kbd>W</kbd> ou <kbd>↑</kbd> pra acelerar (sem segurar, o carro não anda sozinho; soltou, reduz), <strong>scroll do mouse</strong> aproxima/afasta a câmera do carro (no celular, pinça na pista), <kbd>←</kbd><kbd>→</kbd> ou <kbd>A</kbd><kbd>D</kbd> dirige, <kbd>Shift</kbd> é o único nitro, <kbd>Espaço</kbd> drift/freio de mão, <kbd>↓</kbd> ou <kbd>S</kbd> freia, <kbd>E</kbd> buzina (segure pra sustentar; o trânsito reage). <kbd>P</kbd> ou <kbd>Esc</kbd> pausa. Drift custa velocidade: a linha limpa costuma ser mais rápida.</div></div>
+      <div class="how-item"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 15.5 6 9.8A2 2 0 0 1 7.9 8.3h8.2A2 2 0 0 1 18 9.8l1.5 5.7"/><path d="M3.5 15.5h17V19h-2.4M3.5 19h2.4"/><circle cx="7.6" cy="17.7" r="1.7"/><circle cx="16.4" cy="17.7" r="1.7"/><path d="M9.3 17.7h5.4"/></svg></span><div><strong>No celular:</strong> segure o botão verde <strong>Acelera</strong> pra andar (soltou, o Civicão 2000 reduz no freio motor), os botões laterais pra dirigir, <strong>Freio</strong> pra ajustar antes da curva e <strong>Nitro</strong> pra soltar fogo. No <strong>Drift</strong>, entre virando pra dentro e depois <strong>contraesterce</strong> (vire pro lado contrário) pra segurar o carro de lado sem rodar.</div></div>
+      <div class="how-item"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10.5" rx="2"/><path d="M6 10.5h.01M10 10.5h.01M14 10.5h.01M18 10.5h.01M7.5 14.5h9"/></svg></span><div><strong>No PC:</strong> segure <kbd>W</kbd> ou <kbd>↑</kbd> pra acelerar (sem segurar, o carro não anda sozinho; soltou, reduz), <strong>scroll do mouse</strong> aproxima/afasta a câmera do Civicão 2000 (no celular, pinça na pista), <kbd>←</kbd><kbd>→</kbd> ou <kbd>A</kbd><kbd>D</kbd> dirige, <kbd>Shift</kbd> é o único nitro, <kbd>Espaço</kbd> drift/freio de mão, <kbd>↓</kbd> ou <kbd>S</kbd> freia, <kbd>E</kbd> buzina (segure pra sustentar; o trânsito reage). <kbd>P</kbd> ou <kbd>Esc</kbd> pausa. Drift custa velocidade: a linha limpa costuma ser mais rápida.</div></div>
       <div class="how-item"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15.5a4 4 0 1 1 .5-7.96A5 5 0 0 1 16.7 9 3.4 3.4 0 0 1 16 15.5H6.5z"/><path d="M8.5 18.4l-.8 2.3M12.5 18.4l-.8 2.3M16.5 18.4l-.8 2.3"/></svg></span><div><strong>Clima e pista:</strong> tempo limpo, nublado, chuva, temporal e neblina mudam aos poucos, junto do ciclo dia/noite. Chuva deixa o asfalto escorregadio e alonga a frenagem. As curvas são <strong>amplas e em sequência</strong>, com ladeiras e cristas; o trânsito dá seta e troca de faixa — às vezes em cima da hora! Bateu 3 vezes, acabou.</div></div>
     </div>
   </section>
@@ -985,7 +982,7 @@ function showIntro(){
   }
   syncViewport();drawFrame();updateRecords();updateLandscapeUI();
   showOverlay(current.title,
-    current.intro+'<p>'+IC.star+' Recorde da sessão: <strong>'+fmt(records.racer)+' pts</strong> &nbsp;·&nbsp; '+(soundOn?IC.soundOn+' som ligado':IC.soundOff+' som desligado')+' &nbsp;·&nbsp; v23 · chuva visível</p>',
+    current.intro+'<p>'+IC.star+' Recorde da sessão: <strong>'+fmt(records.racer)+' pts</strong> &nbsp;·&nbsp; '+(soundOn?IC.soundOn+' som ligado':IC.soundOff+' som desligado')+' &nbsp;·&nbsp; v20 · motor</p>',
     [{label:IC.landscape+'Jogar em paisagem',sub:'tela cheia, celular deitado',primary:true,action:function(){requestLandscape();play();}},
      {label:IC.play+'Jogar assim mesmo',action:play}]);
 }
@@ -1093,11 +1090,11 @@ function districtInfo(dist){
    guarda a umidade por mais tempo (molha rápido, seca devagar),
    e é essa umidade que manda em aderência, spray e reflexo. */
 var WEATHERS={
-  clear:{label:'Tempo limpo',sub:'asfalto secando, boa aderência',rain:0,cloud:.16,fogMul:.7,mist:.12,wet:.2,grip:1,light:1.04,sun:1,wind:.22,exposure:1,next:['cloudy','rain','fog']},
-  cloudy:{label:'Nublado',sub:'garoa e pista molhada',rain:.2,cloud:.62,fogMul:.92,mist:.34,wet:.55,grip:.95,light:.93,sun:.46,wind:.42,exposure:.995,next:['rain','rain','rain','storm','clear']},
-  rain:{label:'Chuva',sub:'asfalto molhado e escorregadio, freie antes',rain:1.02,cloud:.84,fogMul:1.16,mist:.56,wet:.95,grip:.865,light:.85,sun:.16,wind:.62,exposure:.985,next:['rain','storm','rain','cloudy']},
-  storm:{label:'Temporal',sub:'chuva forte e relâmpagos',rain:1.45,cloud:1,fogMul:1.36,mist:.76,wet:1,grip:.765,light:.75,sun:.04,wind:1,exposure:.97,next:['rain','rain','storm','cloudy']},
-  fog:{label:'Neblina',sub:'visibilidade curta, luz espalhada',rain:.16,cloud:.7,fogMul:2.05,mist:1,wet:.6,grip:.915,light:.89,sun:.24,wind:.3,exposure:.99,next:['rain','cloudy','rain']}
+  clear:{label:'Tempo limpo',sub:'asfalto secando, boa aderência',rain:0,cloud:.16,fogMul:.7,mist:.12,wet:.14,grip:1,light:1.04,sun:1,wind:.22,exposure:1,next:['cloudy','cloudy','fog']},
+  cloudy:{label:'Nublado',sub:'luz macia, pista ainda úmida',rain:.05,cloud:.62,fogMul:.92,mist:.34,wet:.34,grip:.965,light:.93,sun:.46,wind:.42,exposure:.995,next:['clear','rain','rain','fog']},
+  rain:{label:'Chuva',sub:'asfalto escorregadio, freie antes',rain:.74,cloud:.84,fogMul:1.16,mist:.56,wet:.8,grip:.865,light:.85,sun:.16,wind:.62,exposure:.985,next:['cloudy','storm','fog','rain']},
+  storm:{label:'Temporal',sub:'chuva forte e relâmpagos',rain:1.28,cloud:1,fogMul:1.36,mist:.76,wet:1,grip:.765,light:.75,sun:.04,wind:1,exposure:.97,next:['rain','rain','cloudy']},
+  fog:{label:'Neblina',sub:'visibilidade curta, luz espalhada',rain:.08,cloud:.7,fogMul:2.05,mist:1,wet:.5,grip:.915,light:.89,sun:.24,wind:.3,exposure:.99,next:['cloudy','clear','rain']}
 };
 function weatherState(name){
   var w=WEATHERS[name],o={name:name};
@@ -1111,7 +1108,7 @@ function updateWeather(dt){
     var opts=WEATHERS[w.targetName].next;
     w.fromName=w.targetName;
     w.targetName=opts[irand(0,opts.length-1)];
-    w.timer=(w.targetName==='rain'||w.targetName==='storm')?rand(65,100):rand(38,65);
+    w.timer=rand(44,78);
     if(w.targetName!==w.fromName){
       g.weatherToast=WEATHERS[w.targetName].label;
       g.weatherToastSub=WEATHERS[w.targetName].sub;
@@ -1119,12 +1116,12 @@ function updateWeather(dt){
     }
   }
   var target=WEATHERS[w.targetName];
-  var k=1-Math.exp(-dt/5.5); /* transição legível, chuva chega logo */
+  var k=1-Math.exp(-dt/7.5); /* transição longa e legível */
   ['rain','cloud','fogMul','mist','grip','light','sun','wind','exposure'].forEach(function(key){
     w[key]=lerp(w[key],target[key],k);
   });
   /* umidade com memória: encharca em segundos, seca em ~40 s */
-  var wetRate=target.wet>w.wet?dt/3.5:dt/30;
+  var wetRate=target.wet>w.wet?dt/5.5:dt/24;
   w.wet=lerp(w.wet,target.wet,1-Math.exp(-wetRate));
   g.grip=clamp(Math.min(w.grip,1-w.wet*.21),.72,1);
   g.weatherToastT=Math.max(0,g.weatherToastT-dt);
@@ -1820,12 +1817,8 @@ function buildCar(color,type,isPlayer){
   var grp=new THREE.Group();
   var paint=new THREE.MeshPhysicalMaterial({color:color,roughness:.62,roughnessMap:M.paintRough,
     normalMap:M.paintNormal,normalScale:new THREE.Vector2(.16,.16),
-    metalness:.22,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:1.28,specularIntensity:1});
+    metalness:.22,clearcoat:1,clearcoatRoughness:.045,envMapIntensity:1.12,specularIntensity:1});
   var flexParts=[],glowSprites=[],steeringWheel=null;
-  /* v22: o jogador volta ao carro padrão — mesmo sedã original do
-     trânsito, sem body kit, aerofólio nem interior detalhado.
-     isPlayerCar só reforça sombra de contato e reflexo dele. */
-  var isPlayerCar=!!isPlayer;isPlayer=false;
   var L=4.7,Wd=1.86,body,cabin,wheelR=.34,wheelZ=1.48;
   if(isPlayer){L=4.62;Wd=1.94;wheelR=.365;wheelZ=1.36;}
   if(type==='suv'){
@@ -2240,14 +2233,14 @@ function buildCar(color,type,isPlayer){
     sideRep.position.set(sd*(Wd/2+.02),.78,-wheelZ+.25);grp.add(sideRep);
   });
   /* sombra de contato (oclusão): ancora o carro no asfalto */
-  var contactMat=aoMat(isPlayerCar?.85:.62,'car');
-  var contact=new THREE.Mesh(new THREE.PlaneGeometry(Wd*1.42,L*1.1),contactMat);
+  var contactMat=aoMat(isPlayer?.68:.58,'car');
+  var contact=new THREE.Mesh(new THREE.PlaneGeometry(Wd*1.3,L*1.04),contactMat);
   contact.rotation.x=-Math.PI/2;contact.position.y=.03;contact.renderOrder=3;
   grp.add(contact);if(R&&R.noReflect)R.noReflect.push(contact);
   /* mancha escura colada sob cada pneu: o contato que ancora o carro */
-  var patchMat=aoMat(isPlayerCar?.88:.68,'car');
+  var patchMat=aoMat(isPlayer?.72:.62,'car');
   [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(pos){
-    var patch=new THREE.Mesh(new THREE.PlaneGeometry(tireW*2.6,wheelR*3.4),patchMat);
+    var patch=new THREE.Mesh(new THREE.PlaneGeometry(tireW*2.1,wheelR*2.9),patchMat);
     patch.rotation.x=-Math.PI/2;
     patch.position.set(pos[0]*(Wd/2-.1),.034,pos[1]*wheelZ);
     patch.renderOrder=3;grp.add(patch);
@@ -2255,8 +2248,8 @@ function buildCar(color,type,isPlayer){
   });
   /* reflexo molhado sob o carro (lanternas + brilho da pintura) */
   var refl=new THREE.Mesh(new THREE.PlaneGeometry(Wd*1.5,L*1.9),
-    new THREE.MeshBasicMaterial({map:R.streak,color:isPlayerCar?0x2f6fe0:0xff4444,transparent:true,
-      opacity:isPlayerCar?.13:.09,blending:THREE.AdditiveBlending,depthWrite:false}));
+    new THREE.MeshBasicMaterial({map:R.streak,color:isPlayer?0x3b82f6:0xff4444,transparent:true,
+      opacity:isPlayer?.1:.09,blending:THREE.AdditiveBlending,depthWrite:false}));
   refl.rotation.x=-Math.PI/2;refl.position.y=.02;refl.renderOrder=2;grp.add(refl);
   if(R&&R.noReflect)R.noReflect.push(refl);
   /* halos contidos de farol/lanterna: leem de noite e na neblina
@@ -2273,7 +2266,7 @@ function buildCar(color,type,isPlayer){
   });
   /* carroceria suspensa separada das rodas: rola/arfage/heave
      com mola própria enquanto pneu e sombra ficam no chão */
-  var sprung=new THREE.Group();sprung.position.y=.378;
+  var sprung=new THREE.Group();sprung.position.y=.388;
   var keep=[contact,refl].concat(steers).concat(glowSprites).concat(grp.children.filter(function(c){return c.renderOrder===3;}));
   grp.children.slice().forEach(function(child){
     if(keep.indexOf(child)<0){child.position.y-=.42;sprung.add(child);}
@@ -2361,9 +2354,9 @@ function initThree(){
   moon.position.set(22,34,14);moon.castShadow=true;
   moon.shadow.mapSize.set(quality===2?2048:1024,quality===2?2048:1024);
   moon.shadow.radius=6;
-  moon.shadow.camera.left=-46;moon.shadow.camera.right=46;
-  moon.shadow.camera.top=60;moon.shadow.camera.bottom=-60;
-  moon.shadow.camera.near=4;moon.shadow.camera.far=190;moon.shadow.bias=-.0002;moon.shadow.normalBias=.09;
+  moon.shadow.camera.left=-36;moon.shadow.camera.right=36;
+  moon.shadow.camera.top=44;moon.shadow.camera.bottom=-44;
+  moon.shadow.camera.near=4;moon.shadow.camera.far=140;moon.shadow.bias=-.0002;moon.shadow.normalBias=.09;
   scene.add(moon);scene.add(moon.target);moon.target.position.set(0,0,-14);
   R.moon=moon;
   /* céu com gradiente (topo → horizonte) por fase do ciclo:
@@ -2419,7 +2412,7 @@ function initThree(){
   var roadGeo=new THREE.PlaneGeometry(14.4,300,10,150);roadGeo.rotateX(-Math.PI/2);
   var road=new THREE.Mesh(roadGeo,
     new THREE.MeshPhysicalMaterial({map:R.roadTex,
-      normalMap:R.roadNormal,normalScale:new THREE.Vector2(.42,.42),
+      normalMap:R.roadNormal,normalScale:new THREE.Vector2(.2,.2),
       roughnessMap:R.roadRough,roughness:1,metalness:.01,
       clearcoat:.26,clearcoatRoughness:.38,
       emissive:0x141a24,emissiveMap:R.roadTex,emissiveIntensity:.55,
@@ -2433,7 +2426,7 @@ function initThree(){
     var swGeo=new THREE.PlaneGeometry(6.6,300,3,150);swGeo.rotateX(-Math.PI/2);swGeo.translate(s*10.5,0,0);
     var sw=new THREE.Mesh(swGeo,
       new THREE.MeshPhysicalMaterial({map:R.sideTex,
-        normalMap:R.sideNormal,normalScale:new THREE.Vector2(.62,.62),
+        normalMap:R.sideNormal,normalScale:new THREE.Vector2(.5,.5),
         roughnessMap:R.sideRough,roughness:1,metalness:.02,clearcoat:.22,clearcoatRoughness:.4,
         emissive:0x11161f,emissiveMap:R.sideTex,emissiveIntensity:.45,
         envMapIntensity:.45}));
@@ -2461,14 +2454,14 @@ function initThree(){
   buildCheckpoint(scene);
   buildSkidMarks(scene);
   /* jogador */
-  R.player=buildCar(0x1555d6,'sedan',true); /* carro padrão azul, o sedã original sem body kit */
+  R.player=buildCar(0x1555d6,'sedan',true); /* Civicão 2000 azulão c/ verniz */
   scene.add(R.player.group);
   /* faróis do jogador: feixes reais + cones volumétricos + poça de luz */
   R.beams=[];
   R.beamMat=volumetricMat(0xffdf9e,.1);
   R.beamInnerMat=volumetricMat(0xfff0c0,.15);
   [-1,1].forEach(function(s){
-    var spot=new THREE.SpotLight(0xffe6b8,54,56,.54,.95,1.35);
+    var spot=new THREE.SpotLight(0xffe6b8,68,56,.54,.95,1.35);
     spot.position.set(s*.6,.68,-2.3);
     spot.target.position.set(s*1.5,0,-30);
     if(s<0){ /* 4) um farol projeta sombra dinâmica do trânsito */
@@ -2537,7 +2530,6 @@ function initThree(){
   buildSpray(scene);
   buildPost();
   applyQuality(quality);
-  armBlackProbe();
   return true;
 }
 /* geometrias longas (pista, calçadas, meios-fios) que dobram
@@ -2834,12 +2826,6 @@ function buildRoadside(scene){
       normalMap:concreteNormalTex(2,1)}),24)
   };
   R.roadside.signs.material.color.setRGB(1.3,1.3,1.3);
-  R.roadside.trunks.castShadow=true;
-  R.roadside.canopies.castShadow=true;
-  R.roadside.foliage.castShadow=true;
-  R.roadside.foliage.customDepthMaterial=new THREE.MeshDepthMaterial({
-    depthPacking:THREE.RGBADepthPacking,
-    alphaMap:R.roadside.foliage.material.alphaMap,alphaTest:.42});
   var greens=[0x2f6b3a,0x3a7d44,0x276030,0x478a4a];
   for(var ti=0;ti<40;ti++)R.roadside.canopies.setColorAt(ti,new THREE.Color(greens[ti%4]));
   if(R.roadside.canopies.instanceColor)R.roadside.canopies.instanceColor.needsUpdate=true;
@@ -3197,7 +3183,7 @@ function volumetricMat(color,intensity){
       '          +0.08*sin(vUv.x*61.0-uTime*2.3+vUv.y*17.0);',
       'float camFade=smoothstep(7.0,20.0,distance(cameraPosition,vWorld));',
       'float farFade=1.0-0.35*smoothstep(55.0,150.0,distance(cameraPosition,vWorld));',
-      'float a=min(uIntensity*uDensity*soft*along*fog*camFade*farFade,0.115);',
+      'float a=min(uIntensity*uDensity*soft*along*fog*camFade*farFade,0.085);',
       'gl_FragColor=vec4(uColor,a);}'].join('\n'),
     transparent:true,blending:THREE.AdditiveBlending,
     depthWrite:false,side:THREE.DoubleSide,fog:false});
@@ -3213,8 +3199,8 @@ function buildSunShafts(scene){
       'uniform vec3 uColor;uniform float uOpacity;uniform float uTime;varying vec2 vUv;',
       'void main(){',
       'float stripes=0.55+0.45*sin(vUv.x*44.0+sin(vUv.y*7.0+uTime*.24)*2.2);',
-      'float edge=smoothstep(0.0,0.24,vUv.x)*(1.0-smoothstep(0.76,1.0,vUv.x))',
-      '          *smoothstep(0.0,0.3,vUv.y)*(1.0-smoothstep(0.55,1.0,vUv.y));',
+      'float edge=smoothstep(0.0,0.24,vUv.x)*smoothstep(1.0,0.76,vUv.x)',
+      '          *smoothstep(0.0,0.3,vUv.y)*smoothstep(1.0,0.55,vUv.y);',
       'gl_FragColor=vec4(uColor,uOpacity*edge*stripes);}'].join('\n'),
     transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,
     side:THREE.DoubleSide,fog:false});
@@ -3302,24 +3288,23 @@ function buildReflection(scene){
       'vec3 n2=texture2D(uNormal,vWorld.xz*vec2(0.31,0.11)+vec2(0.37,-uTime*0.41)).rgb*2.0-1.0;',
       'vec2 distort=(n1.xy+n2.xy)*0.0042;',
       'vec2 uv=vProj.xy/max(vProj.w,0.0001)+distort;',
-      'vec3 col=texture2D(tDiffuse,uv).rgb*0.4',
-      '        +texture2D(tDiffuse,uv+vec2(0.0,0.005)).rgb*0.24',
-      '        +texture2D(tDiffuse,uv+vec2(0.0,0.014)).rgb*0.18',
-      '        +texture2D(tDiffuse,uv-vec2(0.0,0.008)).rgb*0.18;',
+      'vec3 col=texture2D(tDiffuse,uv).rgb*0.52',
+      '        +texture2D(tDiffuse,uv+vec2(0.0,0.006)).rgb*0.27',
+      '        +texture2D(tDiffuse,uv-vec2(0.0,0.009)).rgb*0.21;',
       'float lum=dot(col,vec3(0.299,0.587,0.114));',
-      'col=mix(vec3(lum),col,1.15);', /* cor do reflexo sem estourar */
+      'col=mix(vec3(lum),col,1.22);', /* neon continua neon no reflexo */
       'col=col/(1.0+col*0.42);', /* teto macio anti-estouro */
       'float rough=texture2D(uPuddle,vWorld.xz*vec2(0.07,0.019)).r;',
-      'float puddle=1.0-smoothstep(0.5,0.86,rough);',
+      'float puddle=smoothstep(0.86,0.5,rough);',
       'float sheen=0.55+0.45*sin(vWorld.z*1.7+sin(vWorld.x*2.3)*1.4-uTime*2.0);',
       'vec3 fake=vec3(0.13,0.17,0.25)*(0.45+0.55*sheen);',
       'col=mix(col,fake,uFallback);',
-      'float edge=smoothstep(0.0,0.08,vUv.x)*(1.0-smoothstep(0.92,1.0,vUv.x));',
+      'float edge=smoothstep(0.0,0.08,vUv.x)*smoothstep(1.0,0.92,vUv.x);',
       'float dist=-vWorld.z;',
       'float fresnel=mix(0.62,1.28,smoothstep(4.0,70.0,dist));',
       'float distFade=1.0-0.32*smoothstep(45.0,210.0,dist);',
       'float nearFade=smoothstep(-3.0,2.5,dist);',
-      'float mask=mix(0.58,1.0,puddle)*mix(1.0,0.52,uSide);',
+      'float mask=mix(0.42,1.0,puddle)*mix(1.0,0.52,uSide);',
       'float a=uOpacity*edge*distFade*nearFade*fresnel*mask;',
       'gl_FragColor=vec4(col*vec3(0.82,0.9,1.05),a);}'].join('\n'),
     transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});
@@ -3389,16 +3374,11 @@ function buildPost(){
      6) color grading cinematográfico depois do tone mapping */
   R.composer=null;R.bloom=null;R.motionPass=null;R.gradePass=null;
   if(typeof THREE.EffectComposer==='undefined')return;
-  try{ /* sem alvo float renderizavel o composer sai preto: nem nasce */
-    var glc=R.renderer.getContext();
-    if(glc&&!(glc.getExtension('EXT_color_buffer_float')||
-              glc.getExtension('EXT_color_buffer_half_float')))return;
-  }catch(e){}
   try{
     var rt=new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType,samples:0});
     var composer=new THREE.EffectComposer(R.renderer,rt);
     composer.addPass(new THREE.RenderPass(R.scene,R.camera));
-    var bloom=new THREE.UnrealBloomPass(new THREE.Vector2(W,H),.22,.42,.92);
+    var bloom=new THREE.UnrealBloomPass(new THREE.Vector2(W,H),.34,.52,.92);
     composer.addPass(bloom);
     var motion=new THREE.ShaderPass({
       uniforms:{tDiffuse:{value:null},uStrength:{value:0},uTime:{value:0},uAO:{value:.16}},
@@ -3419,7 +3399,7 @@ function buildPost(){
         'col.r=mix(col.r,texture2D(tDiffuse,vUv+d*ca*dist*2.0).r,0.5);',
         'col.b=mix(col.b,texture2D(tDiffuse,vUv-d*ca*dist*2.0).b,0.5);',
         'float luma=dot(col,vec3(0.299,0.587,0.114));',
-        'col*=1.0-uAO*(1.0-smoothstep(0.04,0.62,luma));',
+        'col*=1.0-uAO*smoothstep(0.62,0.04,luma);',
         'vec3 hi=max(col-1.2,vec3(0.0));col=col-hi+hi/(1.0+hi*0.8);',
         'col+=(hash(vUv*vec2(1920.0,1080.0)+fract(uTime)*7.0)-0.5)*0.008;',
         'gl_FragColor=vec4(col,1.0);}'].join('\n')});
@@ -3427,55 +3407,20 @@ function buildPost(){
     composer.addPass(new THREE.OutputPass());
     var grade=new THREE.ShaderPass({
       uniforms:{tDiffuse:{value:null},
-        uSat:{value:1.04},uContrast:{value:1.03},uTemp:{value:0},
+        uSat:{value:1.1},uContrast:{value:1.07},uTemp:{value:0},
         uLift:{value:.012},uGain:{value:1.0},
         uShadowTint:{value:new THREE.Color(0x0a1626)},
         uHighTint:{value:new THREE.Color(0x1a1206)},
-        uVignette:{value:.2},
-        uLens:{value:0},uLensTime:{value:0},uAspect:{value:1.78}},
+        uVignette:{value:.2}},
       vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
       fragmentShader:[
         'uniform sampler2D tDiffuse;',
         'uniform float uSat;uniform float uContrast;uniform float uTemp;',
         'uniform float uLift;uniform float uGain;uniform float uVignette;',
         'uniform vec3 uShadowTint;uniform vec3 uHighTint;',
-        'uniform float uLens;uniform float uLensTime;uniform float uAspect;',
         'varying vec2 vUv;',
-        'float lhash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
-        /* gota na lente: nasce, escorre devagar deixando rastro,
-           refrata o fundo e pega um brilho na borda — sutil,
-           sem tapar a pista (densidade segue a chuva) */
-        'vec4 dropLayer(vec2 uv,float scale,float speed,float seed){',
-        'vec2 auv=vec2(uv.x*uAspect,uv.y);',
-        'vec2 cell=floor(auv*scale);vec2 f=fract(auv*scale);',
-        'float r1=lhash(cell+seed);float r2=lhash(cell+seed+19.7);',
-        'float r3=lhash(cell+seed+47.3);',
-        'float dropOn=step(r1,0.18+0.55*uLens);' /* 'active' e reservada no GLSL: nao compila e o passe final apaga a cena */,
-        'float cyc=fract(uLensTime*speed*(0.6+r2)+r2*7.0);',
-        'float fade=smoothstep(0.0,0.14,cyc)*(1.0-smoothstep(0.82,1.0,cyc));',
-        'vec2 cen=vec2(0.22+0.56*r3,1.08-cyc*1.25);',
-        'float rad=(0.09+0.13*r2)*(0.75+0.45*sin(cyc*3.14159));',
-        'vec2 pp=f-cen;float d=length(pp);',
-        'float mask=1.0-smoothstep(rad*0.45,rad,d);',
-        'vec2 nrm=pp/max(d,0.0001);',
-        'float trail=(1.0-smoothstep(0.0,0.035,abs(pp.x)))',
-        '  *smoothstep(0.0,0.16,pp.y)*(1.0-smoothstep(0.12,0.5,pp.y))*0.4;',
-        'float hi=1.0-smoothstep(rad*0.15,rad*0.95,',
-        '  length(pp-vec2(-rad*0.38,rad*0.42)));',
-        'vec2 off=(-nrm*mask*0.014+vec2(0.0,trail*0.006))*dropOn*fade;',
-        'return vec4(off,max(mask,trail*0.6)*dropOn*fade,',
-        '  hi*mask*dropOn*fade);}',
         'void main(){',
-        'vec2 suv=vUv;float lensMask=0.0;float lensHi=0.0;',
-        'if(uLens>0.003){',
-        'vec4 d1=dropLayer(vUv,6.0,0.045,3.1);',
-        'vec4 d2=dropLayer(vUv,11.0,0.07,23.7);',
-        'suv+= (d1.xy+d2.xy*0.7)*uLens;',
-        'lensMask=max(d1.z,d2.z*0.8)*uLens;',
-        'lensHi=(d1.w+d2.w*0.7)*uLens;}',
-        'vec3 col=texture2D(tDiffuse,suv).rgb;',
-        'col*=1.0-lensMask*0.07;',
-        'col+=vec3(0.85,0.92,1.0)*lensHi*0.16;',
+        'vec3 col=texture2D(tDiffuse,vUv).rgb;',
         'col=(col-0.5)*uContrast+0.5;',
         'float luma=dot(col,vec3(0.299,0.587,0.114));',
         'col=mix(vec3(luma),col,uSat);',
@@ -3489,58 +3434,11 @@ function buildPost(){
         'gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}'].join('\n')});
     composer.addPass(grade);
     R.composer=composer;R.bloom=bloom;R.motionPass=motion;R.gradePass=grade;
-    R.grade={sat:1.04,con:1.03,temp:0,lift:.012,gain:1,vig:.2,
+    R.grade={sat:1.1,con:1.07,temp:0,lift:.012,gain:1,vig:.2,
       shadow:new THREE.Color(0x0a1626),high:new THREE.Color(0x1a1206)};
-    R.gradeTarget={sat:1.04,con:1.03,temp:0,lift:.012,gain:1,vig:.2,
+    R.gradeTarget={sat:1.1,con:1.07,temp:0,lift:.012,gain:1,vig:.2,
       shadow:new THREE.Color(0x0a1626),high:new THREE.Color(0x1a1206)};
   }catch(e){R.composer=null;}
-}
-/* vigia da tela preta: nos primeiros quadros (e apos resize)
-   amostra o canvas WebGL; se sair preto puro 3x seguidas, degrada
-   em escada — composer fora, depois reflexo/sombras, depois
-   qualidade leve — e repinta direto no mesmo quadro. Cena
-   legitima nunca e 0,0,0 (ceu/fundo sempre tem cor), entao o
-   limiar nao dispara em noite/tunel. */
-function armBlackProbe(){if(R)R.blackProbe={left:18,black:0};}
-function sampleBlackFrame(){
-  var bp=R&&R.blackProbe;
-  if(!bp||bp.left<=0)return;
-  bp.left--;
-  var max=0;
-  try{
-    var gl=R.renderer.getContext();
-    var dw=gl.drawingBufferWidth,dh=gl.drawingBufferHeight;
-    if(dw<8||dh<8)return;
-    var px=new Uint8Array(4);
-    var xs=[.08,.3,.5,.7,.92],ys=[.1,.35,.6,.88];
-    for(var yi=0;yi<ys.length;yi++)for(var xi=0;xi<xs.length;xi++){
-      gl.readPixels(Math.floor(dw*xs[xi]),Math.floor(dh*ys[yi]),
-        1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
-      if(px[0]>max)max=px[0];
-      if(px[1]>max)max=px[1];
-      if(px[2]>max)max=px[2];
-    }
-  }catch(e){bp.left=0;return;}
-  if(max>=12){bp.left=0;bp.black=0;return;} /* cena visivel: desarma */
-  if(max>4)return; /* escuro, mas nao preto: nao degrada */
-  if(++bp.black<3)return;
-  bp.black=0;
-  R.blackStage=(R.blackStage||0)+1;
-  if(R.blackStage===1){
-    R.composer=null; /* pos-processamento fora, render direto */
-  }else if(R.blackStage===2){
-    R.off.reflection=true;
-    if(R.refl){R.refl.enabled=false;
-      R.refl.mat.uniforms.uFallback.value=1;
-      if(R.refl.sideMats)R.refl.sideMats.forEach(function(m){
-        m.uniforms.uFallback.value=1;});}
-    if(R.moon)R.moon.castShadow=false;
-    if(R.headSpot)R.headSpot.castShadow=false;
-  }else if(R.blackStage===3){
-    applyQuality(0);
-  }else{bp.left=0;return;}
-  armBlackProbe();
-  try{R.renderer.render(R.scene,R.camera);}catch(e){}
 }
 /* qualidade adaptativa: 2 alto, 1 médio, 0 leve, com escala de
    resolução interna contínua (resScale) dentro de cada nível —
@@ -3565,13 +3463,13 @@ function applyQuality(q){
     R.bloom.enabled=q>=1;
     if(R.motionPass)R.motionPass.enabled=q>=1;
     if(R.gradePass)R.gradePass.enabled=q>=1;
-    R.bloomBase=q===2?.22:.19;
+    R.bloomBase=q===2?.34:.3;
     R.bloom.strength=R.bloomBase;
-    R.bloom.radius=q===2?.42:.38;
+    R.bloom.radius=q===2?.52:.42;
     R.bloom.threshold=.92;
   }
   if(R.canvas)R.canvas.style.filter=q===0?
-    'saturate(1.04) contrast(1.03) brightness(1.0)':'';
+    'saturate(1.1) contrast(1.06) brightness(1.01)':'';
   if(R.refl){
     /* reflexo planar no alto e no médio (amortizado); no leve,
        brilho procedural + streaks mantêm o piso molhado legível */
@@ -3582,12 +3480,12 @@ function applyQuality(q){
     R.refl.mat.uniforms.uFallback.value=R.refl.enabled?0:1;
     if(R.refl.sideMats)R.refl.sideMats.forEach(function(m){
       m.uniforms.uFallback.value=R.refl.enabled?0:1;});
-    R.reflBaseOp=q===2?.52:(q===1?.46:.5);
+    R.reflBaseOp=q===2?.34:(q===1?.3:.36);
     R.refl.mat.uniforms.uOpacity.value=R.reflBaseOp;
   }
-  if(R.rainGeo)R.rainGeo.setDrawRange(0,q===2?1400:(q===1?1100:560));
+  if(R.rainGeo)R.rainGeo.setDrawRange(0,q===2?1200:(q===1?820:250));
   if(R.moon){
-    var ms=q===2?2048:1024;
+    var ms=q===2?1024:512;
     if(R.moon.shadow.mapSize.x!==ms){
       R.moon.shadow.mapSize.set(ms,ms);
       if(R.moon.shadow.map){R.moon.shadow.map.dispose();R.moon.shadow.map=null;}
@@ -3709,7 +3607,7 @@ function buildCity(scene){
     for(var i=0;i<COUNT;i++){
       var hgt=13+((i*37+(side>0?17:5))%26)+rand(0,5),wid=STEP-.35;
       var pi=irand(0,palette.length-1);
-      var hasSign=Math.random()<.72;
+      var hasSign=Math.random()<.58;
       var windowAcs=[];
       for(var w=0;w<3;w++)windowAcs.push(Math.random()<.72?
         {y:rand(4.5,Math.max(5.5,hgt-2)),z:rand(-wid/2+2,wid/2-2)}:null);
@@ -3790,7 +3688,7 @@ function buildCity(scene){
   C.signMeshes=signs.map(function(sg,si){
     var mine=R.buildings.filter(function(b){return b.signIdx===si;});
     var mat=new THREE.MeshBasicMaterial({map:signTex(sg[0],sg[1])});
-    mat.color.setRGB(1.75,1.75,1.75); /* letreiro vivo no bloom */
+    mat.color.setRGB(1.45,1.45,1.45); /* letreiro vivo no bloom */
     var mesh=makeInstanced(scene,new THREE.PlaneGeometry(1,1),mat,Math.max(1,mine.length),{});
     mine.forEach(function(b,slot){b.signMesh=mesh;b.signSlot=slot;});
     if(!mine.length)hideInst(mesh,0);
@@ -3936,7 +3834,7 @@ function buildRain(scene){
   geo.setAttribute('aSeed',new THREE.BufferAttribute(seed,4));
   var mat=new THREE.ShaderMaterial({
     uniforms:{uMap:{value:rainStreakTex()},
-      uColor:{value:new THREE.Color(0xb9cdea)},
+      uColor:{value:new THREE.Color(0x93a9cc)},
       uTime:{value:0},uTravel:{value:0},uFall:{value:0},uPx:{value:0},
       uPixelRatio:{value:1},uSpeed:{value:0},uAlpha:{value:1}},
     vertexShader:[
@@ -3949,7 +3847,7 @@ function buildRain(scene){
       'float x=uPx+aSeed.x+sin(uTime*0.7+aSeed.z)*0.6;',
       'vec4 mv=modelViewMatrix*vec4(x,y,z,1.0);',
       'vFade=(smoothstep(0.0,2.5,y)*0.85+0.15)*smoothstep(3.5,11.0,-mv.z);',
-      'gl_PointSize=min((10.0+15.0*aSeed.w)*(1.0+uSpeed*.8)*uPixelRatio*7.0/max(-mv.z,1.0),42.0*uPixelRatio);',
+      'gl_PointSize=min((6.5+10.0*aSeed.w)*(1.0+uSpeed*.8)*uPixelRatio*7.0/max(-mv.z,1.0),30.0*uPixelRatio);',
       'gl_Position=projectionMatrix*mv;}'].join('\n'),
     fragmentShader:[
       'uniform sampler2D uMap;uniform vec3 uColor;uniform float uSpeed;uniform float uAlpha;varying float vFade;',
@@ -3960,7 +3858,7 @@ function buildRain(scene){
       'vec2 rp=mat2(ca,-sa,sa,ca)*pc;',
       'rp.y*=1.0/(1.0+uSpeed*0.9);',
       'vec4 tex=texture2D(uMap,rp+0.5);',
-      'gl_FragColor=vec4(uColor,tex.a*(0.52+uSpeed*0.18)*vFade*uAlpha);}'].join('\n'),
+      'gl_FragColor=vec4(uColor,tex.a*(0.11+uSpeed*0.08)*vFade*uAlpha);}'].join('\n'),
     transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
   R.rain=new THREE.Points(geo,mat);
   R.rain.frustumCulled=false;R.rain.renderOrder=6;
@@ -3968,7 +3866,7 @@ function buildRain(scene){
   scene.add(R.rain);R.noReflect.push(R.rain);
 }
 function buildSpray(scene){
-  R.spraySys=makeGpuPoints(900,gpuPointsMat(R.glow,0xcfe2ff,.52,5.5,1.55));
+  R.spraySys=makeGpuPoints(640,gpuPointsMat(R.glow,0xcfe2ff,.27,5.5,1.15));
   scene.add(R.spraySys.pts);R.noReflect.push(R.spraySys.pts);
   R.sparkSys=makeGpuPoints(380,gpuPointsMat(R.glow,0xffb347,.8,11,.9));
   scene.add(R.sparkSys.pts);R.noReflect.push(R.sparkSys.pts);
@@ -3989,7 +3887,7 @@ function emitFlame(x,y,z,vx,vy,vz,life){
   emitGpu(R.flameSys,x,y,z,vx,vy,vz,life,rand(.28,.62),g?g.time:0);
 }
 function emitSpray(x,y,z,vx,vy,vz,life){
-  emitGpu(R.spraySys,x,y,z,vx,vy,vz,life,rand(.85,1.75),g?g.time:0);
+  emitGpu(R.spraySys,x,y,z,vx,vy,vz,life,rand(.7,1.4),g?g.time:0);
 }
 function emitSpeed(x,y,z,vz){
   emitGpu(R.speedSys,x,y,z,rand(-.4,.4),rand(-.15,.15),vz,
@@ -4942,7 +4840,7 @@ function applyDayCycle(){
   R.moon.color.copy(R.moonCol)
     .lerp(R.sunsetCol,sunW*(1-clamp(elev*2.4,0,1)))
     .lerp(R.sunCol,sunW*clamp(elev*2.4,0,1));
-  var sunInt=(.5+2.5*Math.pow(clamp(elev,0,1),.6)+sunset*.55)*(1-dp.tunnel*.88);
+  var sunInt=(.35+2.5*Math.pow(clamp(elev,0,1),.6))*(1-dp.tunnel*.88);
   R.moon.intensity=lerp(.72*(1-dp.tunnel*.45),sunInt*wth.light,sunW);
   if(R.sunSpr){
     var sx=az*80,sy=elev*55+95;
@@ -4968,64 +4866,64 @@ function applyDayCycle(){
   R.lampFactor=lampF;
   if(R.lampHeadMat){
     R.lampHeadMat.emissive.copy(dp.lamp);
-    R.lampHeadMat.emissiveIntensity=.4+1.8*lampF;
+    R.lampHeadMat.emissiveIntensity=.5+2.6*lampF;
   }
   if(R.spots)R.spots.forEach(function(sp){
-    sp.intensity=54*(.28+.72*Math.max(night,dp.tunnel));});
+    sp.intensity=68*(.28+.72*Math.max(night,dp.tunnel));});
   var volum=clamp(.35+wth.mist*.85+wth.rain*.34+sunset*.3,0,1.35);
   R.volum=volum;
   if(R.beamMat){
     var beamI=(.3+.7*Math.max(night,dp.tunnel))*volum;
-    R.beamMat.uniforms.uIntensity.value=.055*beamI;
+    R.beamMat.uniforms.uIntensity.value=.07*beamI;
     R.beamMat.uniforms.uDensity.value=volum;
     if(R.beamInnerMat){
-      R.beamInnerMat.uniforms.uIntensity.value=.08*beamI;
+      R.beamInnerMat.uniforms.uIntensity.value=.1*beamI;
       R.beamInnerMat.uniforms.uDensity.value=volum;
     }
   }
   if(R.lampConeMat){
-    R.lampConeMat.uniforms.uIntensity.value=.045*lampF;
+    R.lampConeMat.uniforms.uIntensity.value=.05*lampF;
     R.lampConeMat.uniforms.uDensity.value=volum;
     R.lampConeMat.uniforms.uColor.value.copy(dp.lamp);
   }
   if(R.lampConeInnerMat){
-    R.lampConeInnerMat.uniforms.uIntensity.value=.06*lampF;
+    R.lampConeInnerMat.uniforms.uIntensity.value=.07*lampF;
     R.lampConeInnerMat.uniforms.uDensity.value=volum;
     R.lampConeInnerMat.uniforms.uColor.value.copy(dp.lamp);
   }
   if(R.tunnelShaftMat){
-    R.tunnelShaftMat.uniforms.uIntensity.value=.05*dp.tunnel*(.55+.45*wth.mist);
+    R.tunnelShaftMat.uniforms.uIntensity.value=.07*dp.tunnel*(.55+.45*wth.mist);
     R.tunnelShaftMat.uniforms.uDensity.value=.7+.5*wth.mist;
   }
   if(R.sunShaftMat){
     R.sunShaftMat.uniforms.uOpacity.value=
-      clamp(sunset*.06+wth.mist*deff*.02,0,.07)*(1-dp.tunnel);
+      clamp(sunset*.09+wth.mist*deff*.03,0,.1)*(1-dp.tunnel);
     R.sunShaftMat.uniforms.uColor.value.copy(R.sunsetCol)
       .lerp(dp.accent2,nightGlow*.25);
   }
-  if(R.lampHaloMat){R.lampHaloMat.opacity=.2*lampF;
-    R.lampHaloMat.color.copy(dp.lamp).multiplyScalar(1.12);}
-  if(R.lampPoolMat){R.lampPoolMat.opacity=.11*lampF*(.3+.7*wth.wet);
+  if(R.lampHaloMat){R.lampHaloMat.opacity=.32*lampF;
+    R.lampHaloMat.color.copy(dp.lamp).multiplyScalar(1.45);}
+  if(R.lampPoolMat){R.lampPoolMat.opacity=.1*lampF*(.45+.55*wth.wet);
     R.lampPoolMat.color.copy(dp.lamp);}
-  if(R.lampStreakMat){R.lampStreakMat.opacity=.17*lampF*(.22+.78*wth.wet);
+  if(R.lampStreakMat){R.lampStreakMat.opacity=.14*lampF*(.3+.7*wth.wet);
     R.lampStreakMat.color.copy(dp.lamp);}
   var neonAmt=dp.neon*(.16+.84*nightGlow);
   R.neonAmt=neonAmt;
-  if(R.neonStripMat)R.neonStripMat.opacity=.62*neonAmt;
-  if(R.shopGlowMat)R.shopGlowMat.opacity=.13*neonAmt;
-  if(R.signHaloMat)R.signHaloMat.opacity=.11*neonAmt;
-  if(R.shopReflMat)R.shopReflMat.opacity=.1*neonAmt*(.18+.82*wth.wet);
-  if(R.signReflMat)R.signReflMat.opacity=.14*neonAmt*(.18+.82*wth.wet);
+  if(R.neonStripMat)R.neonStripMat.opacity=.72*neonAmt;
+  if(R.shopGlowMat)R.shopGlowMat.opacity=.15*neonAmt;
+  if(R.signHaloMat)R.signHaloMat.opacity=.14*neonAmt;
+  if(R.shopReflMat)R.shopReflMat.opacity=.085*neonAmt*(.18+.82*wth.wet);
+  if(R.signReflMat)R.signReflMat.opacity=.12*neonAmt*(.18+.82*wth.wet);
   if(R.facadeMats)R.facadeMats.forEach(function(m){
-    m.emissiveIntensity=.03+.3*nightGlow*(.65+.35*dp.neon);
+    m.emissiveIntensity=.03+.34*nightGlow*(.65+.35*dp.neon);
   });
   /* 6) grading por fase/clima/distrito: dia limpo e saturado,
      entardecer quente, noite neon com sombras azuladas, chuva
      mais fria e contrastada, túnel fechado — pista sempre legível */
   if(R.gradeTarget){
     var gt=R.gradeTarget;
-    gt.sat=clamp((dp.gradeSat||1)*(.97+.05*deff+.03*sunset-.05*wth.rain),.9,1.14);
-    gt.con=clamp((dp.gradeCon||1)*(1+.02*nightGlow+.018*wth.mist+.012*dp.tunnel+.012*wth.rain),1,1.1);
+    gt.sat=clamp((dp.gradeSat||1)*(1.02+.1*deff+.05*sunset-.07*wth.rain),.92,1.3);
+    gt.con=clamp((dp.gradeCon||1)*(1+.035*nightGlow+.03*wth.mist+.02*dp.tunnel),1,1.18);
     gt.temp=clamp((dp.gradeTemp||0)+sunset*.075-wth.rain*.035-nightGlow*.012,-.09,.13);
     gt.lift=.008+.014*nightGlow+.006*wth.mist;
     gt.gain=1+.025*deff-.015*dp.tunnel;
@@ -5043,7 +4941,7 @@ function applyDayCycle(){
       else if(k==='road')f*=1+dp.tunnel*.55+dp.bridge*.25;
       else if(k==='tunnel')f=1.05;
       else if(k==='car')f*=.9+dp.tunnel*.35;
-      m.opacity=clamp(base*f*(R.aoLevel||1),0,.92);
+      m.opacity=clamp(base*f*(R.aoLevel||1),0,.78);
     });
     if(R.motionPass&&R.motionPass.uniforms&&R.motionPass.uniforms.uAO)
       R.motionPass.uniforms.uAO.value=
@@ -5051,31 +4949,27 @@ function applyDayCycle(){
   }
   if(R.player){
     R.player.headMat.emissiveIntensity=
-      1.25*(.4+.6*Math.max(night,dp.tunnel));
-    if(R.player.headGlowMat)R.player.headGlowMat.opacity=.04+.09*lampF;
+      1.7*(.4+.6*Math.max(night,dp.tunnel));
+    if(R.player.headGlowMat)R.player.headGlowMat.opacity=.05+.13*lampF;
     if(R.player.tailGlowMat)R.player.tailGlowMat.opacity=
-      .05+.09*lampF+(g.braking?.12:0);
-    if(R.player.paint){R.player.paint.clearcoatRoughness=lerp(.05,.018,wth.wet);
-      R.player.paint.envMapIntensity=.95+.25*wth.wet+.08*nightGlow+.18*sunset;}
+      .07+.13*lampF+(g.braking?.16:0);
     if(R.player.reflMat)R.player.reflMat.opacity=
-      (.04+.13*wth.wet)*(.45+.55*lampF)+(g.braking?.05:0);
+      (.05+.09*wth.wet)*(.45+.55*lampF)+(g.braking?.05:0);
   }
   if(R.roadMat){
-    R.roadMat.emissiveIntensity=.3*(1-.45*deff)+nightGlow*.08;
+    R.roadMat.emissiveIntensity=.42*(1-.45*deff)+nightGlow*.12;
     R.roadMat.emissive.setHex(0x141a24).lerp(dp.accent,nightGlow*.12);
-    R.roadMat.color.setScalar(lerp(1,.7,wth.wet)); /* molhado escurece */
-    R.roadMat.roughness=lerp(.92,.3,wth.wet);
-    R.roadMat.clearcoat=lerp(.08,.62,wth.wet);
-    R.roadMat.clearcoatRoughness=lerp(.4,.12,wth.wet);
-    R.roadMat.envMapIntensity=.3+.85*wth.wet+nightGlow*.1;
+    R.roadMat.roughness=lerp(.94,.58,wth.wet);
+    R.roadMat.clearcoat=lerp(.08,.34,wth.wet);
+    R.roadMat.envMapIntensity=.34+.42*wth.wet+nightGlow*.12;
   }
   if(R.sideMats)R.sideMats.forEach(function(m){
-    m.emissiveIntensity=.26*(1-.45*deff)+nightGlow*.06;
-    m.roughness=lerp(.88,.42,wth.wet);
+    m.emissiveIntensity=.36*(1-.45*deff)+nightGlow*.08;
+    m.roughness=lerp(.88,.5,wth.wet);
   });
-  if(R.groundMat)R.groundMat.emissiveIntensity=.3*(1-.5*deff)+nightGlow*.05;
+  if(R.groundMat)R.groundMat.emissiveIntensity=.42*(1-.5*deff)+nightGlow*.07;
   if('environmentIntensity' in R.scene)
-    R.scene.environmentIntensity=.46*(.85+.65*deff)+nightGlow*.1+sunset*.3*(1-dp.tunnel);
+    R.scene.environmentIntensity=.58*(.85+.75*deff)+nightGlow*.14;
   var cloudDark=lerp(1,.62,wth.rain*.55+wth.cloud*.2);
   R.clouds.forEach(function(cl){
     cl.curCol.copy(cl.base).lerp(R.cloudDay,deff*.85)
@@ -5124,13 +5018,13 @@ function gameOver(){
 }
 GAMES.racer={
   title:'De Pinote',
-  intro:'<p>Você pilota o <strong>carro padrão</strong> numa corrida <strong>3D realista</strong> com <strong>ciclo dia/noite, sol e clima variável</strong> (limpo, nublado, chuva, temporal e neblina), distritos com identidade própria e neon refletindo no asfalto. Curvas <strong>amplas e fluidas</strong>: a linha limpa é rápida; o <strong>DRIFT</strong> é estilo e risco — entre virando, <strong>contraesterce</strong> pra segurar, e saiba que ele <strong>custa velocidade</strong>. Abusou, roda. Saia limpo e use o <strong>NITRO</strong>.</p><p><strong>Paisagem:</strong> celular deitado, tela cheia &nbsp;·&nbsp; <strong>No PC:</strong> segure <kbd>W</kbd>/<kbd>↑</kbd> pra acelerar (soltou, reduz), <kbd>←</kbd><kbd>→</kbd> dirige/contraesterça, <kbd>Shift</kbd> nitro, <kbd>Espaço</kbd> drift, <kbd>↓</kbd> freia · <kbd>E</kbd> buzina — segure pra buzinar (o trânsito abre) · <strong>No celular:</strong> segure o botão verde <strong>Acelera</strong> · scroll do mouse ou pinça na pista aproxima/afasta a câmera</p>',
-  hint:'segure <kbd>W</kbd>/<kbd>↑</kbd> pra acelerar (soltou, freio motor) · <kbd>←</kbd><kbd>→</kbd> dirige · <kbd>Shift</kbd> nitro · <kbd>Espaço</kbd> drift · <kbd>↓</kbd> freia · botão verde Acelera',
+  intro:'<p>Você pilota o <strong>Civicão 2000 com body kit</strong> numa corrida <strong>3D realista</strong> com <strong>ciclo dia/noite, sol e clima variável</strong> (limpo, nublado, chuva, temporal e neblina), distritos com identidade própria e neon refletindo no asfalto. Curvas <strong>amplas e fluidas</strong>: a linha limpa é rápida; o <strong>DRIFT</strong> é estilo e risco — entre virando, <strong>contraesterce</strong> pra segurar, e saiba que ele <strong>custa velocidade</strong>. Abusou, roda. Saia limpo e use o <strong>NITRO</strong>.</p><p><strong>Paisagem:</strong> celular deitado, tela cheia &nbsp;·&nbsp; <strong>No PC:</strong> segure <kbd>W</kbd>/<kbd>↑</kbd> pra acelerar (soltou, reduz), <kbd>←</kbd><kbd>→</kbd> dirige/contraesterça, <kbd>Shift</kbd> nitro, <kbd>Espaço</kbd> drift, <kbd>↓</kbd> freia · <kbd>E</kbd> buzina — segure pra buzinar (o trânsito abre) · <strong>No celular:</strong> segure o botão verde <strong>Acelera</strong> · scroll do mouse ou pinça na pista aproxima/afasta a câmera</p>',
+  hint:'segure <kbd>W</kbd>/<kbd>↑</kbd> pra acelerar o Civicão 2000 (soltou, freio motor) · <kbd>←</kbd><kbd>→</kbd> dirige · <kbd>Shift</kbd> nitro · <kbd>Espaço</kbd> drift · <kbd>↓</kbd> freia · botão verde Acelera',
   onPause:function(){engineStop();},
   onStart:function(){
     if(g&&g.dist<5){
       g.banner='VALENDO!';
-      g.bannerSub='Carro padrão · segure W ou Acelera pra sair · Shift = nitro';
+      g.bannerSub='Civicão 2000 · segure W ou Acelera pra sair · Shift = nitro';
       g.bannerT=3.2;
       try{ensureAudio();if(audioCtx&&R&&!R.engine)engineStart();ignitionSound();}
       catch(e){}
@@ -5202,7 +5096,6 @@ GAMES.racer={
       resScale:R?Math.round(R.resScale*100)/100:null,
       renderW:R?renderSize(R.quality).w:null,
       errors:loopErrors,recoverLevel:recoverLevel,far:R?R.camera.far:null,
-      post:R?(R.composer?'composer':'direto'):null,blackStage:R?(R.blackStage||0):null,
       speed:g?Math.round(g.speed):0,px:g?Math.round(g.px*100)/100:0,vx:g?Math.round(g.vx*100)/100:0,steer:g?Math.round((g.steerInput||0)*100)/100:0,latAccel:g?Math.round((g.latAccel||0)*10)/10:0,gear:g?(g.gear||0)+1:1,nitroOn:g?!!g.nitroOn:false,flame:g?Math.round(g.flame*100)/100:0,driftPhase:g?g.driftPhase:0,
       dist:g?Math.round(g.dist):0,
       modal:document.getElementById('overlay').classList.contains('show')
@@ -5219,11 +5112,10 @@ GAMES.racer={
       var w=R.quality===2?640:448;
       R.refl.rt.setSize(w,Math.round(w*H/W));
     }
-    armBlackProbe();
   },
   init:function(){
     setHud([['Pontos','0','score'],['Velocidade','0 km/h','speed'],['Distância','0,00 km','dist'],['Blindagem',IC.shield+IC.shield+IC.shield,'hull']]);
-    g={px:0,vx:0,heading:0,steerVis:0,steerInput:0,steerVel:0,latAccel:0,accelSm:0,gear:0,shiftCut:0,hornCd:0,hornPulse:0,speedDisp:0,nitroDisp:70,speedAcc:0,speed:0,dist:0,score:0,hull:3,nitro:70,nitroOn:false,
+    g={px:0,vx:0,steerVis:0,steerInput:0,steerVel:0,latAccel:0,accelSm:0,gear:0,shiftCut:0,hornCd:0,hornPulse:0,speedDisp:0,nitroDisp:70,speedAcc:0,speed:0,dist:0,score:0,hull:3,nitro:70,nitroOn:false,
        spawnT:.9,coinT:2.2,time:0,nearMisses:0,flash:0,invuln:0,braking:false,ok:false,throttle:0,throttleSm:0,coasting:false,
        bolt:0,nextBolt:rand(6,13),targetSpeed:0,
        drift:0,driftAngle:0,driftAngVel:0,driftChain:0,driftCombo:1,driftTime:0,
@@ -5231,9 +5123,9 @@ GAMES.racer={
        driftHeat:0,driftCleanTime:0,driftCounterTime:0,driftDirty:false,
        driftCooldown:0,driftComboTimer:0,driftEntrySpeed:0,driftLatVel:0,
        gripRecovery:0,spinT:0,spinDir:0,brakeAmt:0,brakeTime:0,
-       weather:Object.assign(weatherState('rain'),
-         {fromName:'rain',targetName:'rain',timer:75}),
-       grip:.86,weatherToast:'',weatherToastSub:'',weatherToastT:0,
+       weather:Object.assign(weatherState('cloudy'),
+         {fromName:'cloudy',targetName:'cloudy',timer:26}),
+       grip:.94,weatherToast:'',weatherToastSub:'',weatherToastT:0,
        kick:0,whoosh:0,flame:0,rainTravel:0,rainFall:0,
        sprayAcc:0,smokeAcc:0,flameAcc:0,skidLast:{},
        dp:districtInfo(0),districtIdx:0,objProg:0,objDone:false,
@@ -5297,9 +5189,9 @@ GAMES.racer={
        natural) — nada de troca instantânea de faixa. Em alta a
        resposta fica um pouco mais pesada e precisa. */
     var steerShaped=Math.sign(steerRaw)*Math.pow(Math.abs(steerRaw),1.14);
-    var steerOmega=lerp(9.2,7.2,clamp(g.speed/230,0,1)); /* volante progressivo */
+    var steerOmega=lerp(13.8,11.2,clamp(g.speed/230,0,1));
     g.steerVel=(g.steerVel||0)+((steerShaped-(g.steerInput||0))*
-      steerOmega*steerOmega-2*1.02*steerOmega*(g.steerVel||0))*dt;
+      steerOmega*steerOmega-2*.94*steerOmega*(g.steerVel||0))*dt;
     g.steerInput=clamp((g.steerInput||0)+g.steerVel*dt,-1.08,1.08);
     if(Math.abs(g.steerInput)<.001&&steerRaw===0){g.steerInput=0;g.steerVel=0;}
     var steer=g.spinT>0?0:g.steerInput;
@@ -5433,7 +5325,7 @@ GAMES.racer={
     g.driftAngle=clamp(g.driftAngle+g.driftAngVel*dt,-1.12,1.12);
     var angleNorm=clamp(Math.abs(g.driftAngle)/.42,0,1.35);
     /* acelerador manual: W/↑ no PC ou botão verde no celular.
-       Sem segurar, nada de aceleração automática — o carro
+       Sem segurar, nada de aceleração automática — o Civicão 2000
        só anda no acelerador (ou no nitro) e reduz ao soltar. */
     g.throttle=down('up')?1:0;
     g.throttleSm=lerp(g.throttleSm||0,g.throttle,
@@ -5517,47 +5409,27 @@ GAMES.racer={
     /* lateral com inércia: velocidade alvo pela direção analógica,
        aceleração lateral limitada (transferência de peso) — ágil
        em baixa, precisa em alta, retorno ao centro sem tranco */
-    var latMax=(5.2+1.7*clamp(g.speed/220,0,1))*(.88+.12*g.grip);
-    var latAccelMax=lerp(15,11.5,clamp(g.speed/230,0,1))*(.84+.16*g.grip);
+    var latMax=(5.5+1.9*clamp(g.speed/220,0,1))*(.86+.14*g.grip);
+    var latAccelMax=lerp(16.5,13,clamp(g.speed/230,0,1))*(.82+.18*g.grip);
     if(g.gripRecovery>0)latAccelMax*=.62;
-    var prevVx=g.vx;
+    var latTarget;
     if(g.driftPhase>0||g.spinT>0){
-      /* drift (só no Espaço): aí sim o carro desliza de lado */
-      var latTarget=g.driftDir*(1.9+g.speed*.021)*
+      latTarget=g.driftDir*(1.9+g.speed*.021)*
         clamp(Math.abs(g.driftAngle)/.36,0,1.18);
       if(counterSteer)latTarget*=1-.22*Math.abs(steer);
       else if(intoSteer)latTarget*=1+.12*Math.abs(steer);
       if(g.spinT>0)latTarget=g.spinDir*4.2;
       g.driftLatVel=latTarget;
-      var desiredLatA=clamp((latTarget-g.vx)*3.1,-latAccelMax,latAccelMax);
-      g.latAccel=lerp(g.latAccel||0,desiredLatA,1-Math.exp(-dt*9));
-      g.vx+=g.latAccel*dt;
-      /* centrífuga empurra pra fora e cobra a linha do drift */
-      g.vx+=-curvEff*v*v*.32/Math.pow(g.grip,.7)*dt;
-      g.heading=Math.atan2(g.vx,Math.max(v,6));
     }else{
-      /* direção de carro de verdade: A/D esterça, o carro GIRA
-         (heading) pra onde aponta e a velocidade lateral nasce
-         desse ângulo — vx = v·sen(heading). Grip alto: o carro
-         vai pra onde o bico aponta, sem deslize lateral seco.
-         Soltou, o heading volta ao centro suave e o carro
-         endireita junto. */
-      var headingMax=Math.asin(clamp(latMax/Math.max(v,7),0,.3));
-      var headingTarget=steer*headingMax;
-      var yawRateMax=latAccelMax/Math.max(v,7);
-      var yawRate=clamp((headingTarget-(g.heading||0))*4.6,
-        -yawRateMax,yawRateMax);
-      g.heading=(g.heading||0)+yawRate*dt;
-      /* a curva gira sob o carro: sem esterçar, ele abre pra fora */
-      var centFactor=intoCurve?.55:.9;
-      g.heading+=-curvEff*v*dt*1.2*centFactor/Math.pow(g.grip,.7);
-      g.heading=clamp(g.heading,-.34,.34);
-      g.vx=v*Math.sin(g.heading);
+      latTarget=steer*latMax;
       g.driftLatVel=g.vx;
-      g.latAccel=lerp(g.latAccel||0,
-        clamp((g.vx-prevVx)/Math.max(dt,.001),-16,16),
-        1-Math.exp(-dt*9));
     }
+    var desiredLatA=clamp((latTarget-g.vx)*3.1,-latAccelMax,latAccelMax);
+    g.latAccel=lerp(g.latAccel||0,desiredLatA,1-Math.exp(-dt*9));
+    g.vx+=g.latAccel*dt;
+    /* centrífuga não some no drift: empurra pra fora e cobra a linha */
+    var centFactor=g.driftPhase>0?.84:(intoCurve?.5:.88);
+    g.vx+=-curvEff*v*v*.38*centFactor/Math.pow(g.grip,.7)*dt;
     g.px+=g.vx*dt;
     if(g.px<-dp.clamp||g.px>dp.clamp){
       var wallSide=Math.sign(g.px);
@@ -5572,7 +5444,6 @@ GAMES.racer={
       }
       /* encostou: a velocidade lateral morre suave, sem ricochete duro */
       g.vx=lerp(g.vx,g.driftPhase>0?-g.vx*.18:0,1-Math.exp(-dt*14));
-      if(g.driftPhase===0)g.heading=lerp(g.heading||0,0,1-Math.exp(-dt*10));
       if(wallSide!==0&&g.driftPhase>0)g.driftHeat=Math.min(1.2,g.driftHeat+dt*.4);
     }
     g.steerVis=lerp(g.steerVis,steer,1-Math.exp(-dt*10));
@@ -5581,7 +5452,7 @@ GAMES.racer={
     var ppt=roadPoint(0,g.px);
     pg.position.x=ppt.x;pg.position.z=ppt.z;
     pg.position.y=ppt.y;
-    pg.rotation.y=roadYaw(0)-(g.driftPhase>0||g.spinT>0?g.driftAngle:(g.heading||0))-curvEff*v*.12;
+    pg.rotation.y=roadYaw(0)-g.vx*.011-g.driftAngle-curvEff*v*.2-g.steerVis*.04;
     pg.rotation.z=bankAt(g.dist)*.85;
     pg.rotation.x=0;
     /* carroceria suspensa: molas de rolagem/arfagem/heave com
@@ -5591,12 +5462,12 @@ GAMES.racer={
     if(anim&&R.player.sprung){
       var elevF=elevDiff(2.2)-elevDiff(-2.2);
       var elevAvg=(elevDiff(1.6)+elevDiff(-1.6))*.5;
-      var rollTarget=clamp((g.latAccel||0)*.0036+curvEff*v*v*.0016-
+      var rollTarget=clamp((g.latAccel||0)*.0042+curvEff*v*v*.0016-
         g.driftAngle*.1,-.06,.06);
       var pitchTarget=clamp(-(g.accelSm||0)*.0016+(g.braking?.03:0)+
         (g.shiftCut>0?.012:0)-Math.atan2(elevF,4.4)*.55,-.048,.06);
       var heaveTarget=clamp(elevAvg*.16-speedT*speedT*.028-
-        Math.max(0,g.accelSm||0)*.0012+(g.braking?.012:0),-.035,.03);
+        Math.max(0,g.accelSm||0)*.0012+(g.braking?.012:0),-.05,.05);
       function spring(cur,vel,target,k,c){
         vel+=((target-cur)*k-vel*c)*dt;
         return[cur+vel*dt,vel];
@@ -5609,7 +5480,7 @@ GAMES.racer={
       anim.heave=sh[0];anim.heaveV=sh[1];
       var roadBuzz=reducedMotion?0:
         Math.sin(g.time*23)*.0013*speedT+Math.sin(g.time*15.7)*.0018*g.drift;
-      R.player.sprung.position.y=.378+anim.heave+roadBuzz;
+      R.player.sprung.position.y=.388+anim.heave+roadBuzz;
       R.player.sprung.rotation.z=anim.roll;
       R.player.sprung.rotation.x=anim.pitch;
       /* volante e rodas dianteiras esterçam juntos, com mola;
@@ -5799,17 +5670,17 @@ GAMES.racer={
     }
     /* exposição adaptativa: entra no túnel escurecendo suave, sai
        sem clarão; relâmpago e nitro puxam um pouco pra baixo */
-    var expTarget=clamp(lerp(dp.exposure,.9,R.dayEff)*g.weather.exposure*(1-boltFlash*.14)*(g.nitroOn?.99:1),.82,1.02);
+    var expTarget=clamp(lerp(dp.exposure,.9,R.dayEff)*g.weather.exposure*(1-boltFlash*.14)*(g.nitroOn?.99:1),.82,1.08);
     R.exposure=lerp(R.exposure,expTarget,1-Math.exp(-dt*1.7));
     R.renderer.toneMappingExposure=R.exposure;
     if(R.bloom){
-      var bloomTarget=clamp((R.bloomBase||.2)*
+      var bloomTarget=clamp((R.bloomBase||.34)*
         (1-.38*dp.tunnel)*(1-.62*R.dayEff)*(1-.3*boltFlash)*
-        (.8+.3*R.nightGlow*dp.neon+.12*g.weather.mist+.08*g.weather.rain),
-        .04,.34);
+        (.85+.45*R.nightGlow*dp.neon+.18*g.weather.mist+.12*g.weather.rain),
+        .05,.52);
       R.bloom.strength=lerp(R.bloom.strength,bloomTarget,1-Math.exp(-dt*3));
       R.bloom.radius=lerp(R.bloom.radius,
-        (R.quality===2?.42:.38)+g.weather.mist*.08,1-Math.exp(-dt*2));
+        (R.quality===2?.52:.42)+g.weather.mist*.1,1-Math.exp(-dt*2));
     }
     if(R.gradePass&&R.grade&&R.gradeTarget){
       var gk=1-Math.exp(-dt*2.2),gr=R.grade,gt2=R.gradeTarget;
@@ -5824,18 +5695,10 @@ GAMES.racer={
       gu.uVignette.value=gr.vig+clamp((g.speed-170)/1400,0,.05);
       gu.uShadowTint.value.copy(gr.shadow);
       gu.uHighTint.value.copy(gr.high);
-      /* gotas na lente: sobem com a chuva, somem no túnel e o
-         vento em alta velocidade limpa a lente aos poucos */
-      var lensTarget=clamp(g.weather.rain,0,1.15)*(1-dp.tunnel)*
-        (1-clamp((g.speed-150)/950,0,.45))*(reducedMotion?.45:1);
-      R.lensAmt=lerp(R.lensAmt||0,lensTarget,1-Math.exp(-dt*1.4));
-      gu.uLens.value=R.lensAmt;
-      gu.uLensTime.value=g.time;
-      gu.uAspect.value=W/Math.max(H,1);
     }
     if(R.refl){
       var reflOp=(R.reflBaseOp||.34)*(1-.45*dp.tunnel)*
-        (.78+.3*(1-R.dayEff))*(.22+1.05*g.weather.wet);
+        (.78+.3*(1-R.dayEff))*(.38+.72*g.weather.wet);
       R.refl.mat.uniforms.uOpacity.value=reflOp;
       if(R.refl.sideMats)R.refl.sideMats.forEach(function(m){
         m.uniforms.uOpacity.value=reflOp;});
@@ -5849,7 +5712,7 @@ GAMES.racer={
       R.rainMat.uniforms.uFall.value=g.rainFall;
       R.rainMat.uniforms.uPx.value=g.px;
       R.rainMat.uniforms.uSpeed.value=clamp(speedT+(g.nitroOn?.3:0),0,1.25);
-      R.rainMat.uniforms.uAlpha.value=(inTunnelSeg(g.dist,0)?Math.min(g.weather.rain*dp.rain,.05):g.weather.rain*dp.rain)*(1.15+.3*(1-R.dayEff));
+      R.rainMat.uniforms.uAlpha.value=(inTunnelSeg(g.dist,0)?Math.min(g.weather.rain*dp.rain,.05):g.weather.rain*dp.rain)*(.62+.38*(1-R.dayEff));
       R.rainMat.uniforms.uPixelRatio.value=R.renderer.getPixelRatio();
     }
     var qRate=R.quality===2?1:(R.quality===1?.85:.42);
@@ -5857,23 +5720,17 @@ GAMES.racer={
       var lx=sd*.82,lz=1.48,ca=Math.cos(g.driftAngle),sa=Math.sin(g.driftAngle);
       return{x:ppt.x+lx*ca-lz*sa,z:ppt.z+lx*sa+lz*ca};
     }
-    if(g.speed>38&&!reducedMotion&&g.weather.wet>.05){
-      g.sprayAcc+=dt*(30+g.speed*.55+(g.nitroOn?52:0)+(g.braking?44:0))*
+    if(g.speed>52&&!reducedMotion&&g.weather.wet>.08){
+      g.sprayAcc+=dt*(10+g.speed*.22+(g.nitroOn?42:0)+(g.braking?34:0))*
         qRate*g.weather.wet*(1-dp.tunnel*.75);
       var guard=0;
-      while(g.sprayAcc>=1&&guard++<(R.quality===2?22:15)){
+      while(g.sprayAcc>=1&&guard++<(R.quality===2?14:9)){
         g.sprayAcc-=1;
         var sd=Math.random()<.5?-1:1;
         var rw=rearWheel(sd);
-        /* leque de spray atrás do pneu, abrindo pros lados */
         emitSpray(rw.x,.15,rw.z,
-          sd*rand(.5,3.1)-g.vx*.55,rand(.8,3.4),
-          rand(4,10)+v*.4*forwardFactor,rand(.42,.92));
-        /* roda da frente também levanta água na chuva forte */
-        if(g.weather.rain>.45&&Math.random()<.4)
-          emitSpray(ppt.x+sd*.82,.12,ppt.z-1.36,
-            sd*rand(.6,2.2)-g.vx*.5,rand(.6,2.2),
-            rand(3,7)+v*.3*forwardFactor,rand(.35,.7));
+          sd*rand(.4,2.4)-g.vx*.55,rand(.7,2.7),
+          rand(4,9)+v*.36*forwardFactor,rand(.38,.78));
       }
     }
     /* marcas dos pneus traseiros: posição real da roda no carro
@@ -5930,7 +5787,7 @@ GAMES.racer={
     }
     if(R.motionPass){
       var blur=reducedMotion?0:
-        clamp((g.speed-70)/3600,0,.042)+(g.nitroOn?.012:0)+g.kick*.008+g.whoosh*.006;
+        clamp((g.speed-70)/4400,0,.034)+(g.nitroOn?.01:0)+g.kick*.008+g.whoosh*.006;
       R.motionPass.uniforms.uStrength.value=blur;
       R.motionPass.uniforms.uTime.value=g.time;
     }
@@ -6290,7 +6147,6 @@ GAMES.racer={
       R.composer=null;
       try{R.renderer.render(R.scene,R.camera);}catch(err2){}
     }
-    sampleBlackFrame(); /* preto puro degrada, nunca fica preto */
     /* orçamento de quadro: reduz resolução/efeitos antes de travar */
     adaptQuality();
     if(R.hudOff)return; /* HUD 2D falhou: corrida segue sem ele */
