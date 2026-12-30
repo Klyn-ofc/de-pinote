@@ -2306,7 +2306,7 @@ function initThree(){
   renderer.setSize(W,H,false);
   /* 4) mapa de sombras suave, redesenhado 1x por quadro e
      reaproveitado pelo reflexo planar e pelo passe principal */
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled=false;
   renderer.shadowMap.autoUpdate=false;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
   var scene=new THREE.Scene();
