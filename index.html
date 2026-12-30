@@ -6248,13 +6248,13 @@ GAMES.racer={
       c.globalAlpha=.85+.15*Math.sin(g.time*7);
       var cw=318;
       c.fillStyle='rgba(8,32,44,.8)';
-      rr(c,W/2-cw/2,16,cw,44,22);c.fill();
+      rr(c,W/2-cw/2,62,cw,44,22);c.fill();
       c.strokeStyle='#38bdf8';c.lineWidth=2.2;
-      rr(c,W/2-cw/2,16,cw,44,22);c.stroke();
+      rr(c,W/2-cw/2,62,cw,44,22);c.stroke();
       c.fillStyle='#bae6fd';
       c.font='700 18px "Chakra Petch",sans-serif';c.textAlign='center';
       var arrows=emS?'‹ ›':(kAhead>0?'›››':'‹‹‹');
-      c.fillText((emS?'CURVA EM S ':'CURVA AMPLA ')+arrows+'  até '+rec+' km/h',W/2,44);
+      c.fillText((emS?'CURVA EM S ':'CURVA AMPLA ')+arrows+'  até '+rec+' km/h',W/2,90);
       c.restore();
     }
     if(state==='playing'&&g.spinT<=0&&
@@ -6276,9 +6276,14 @@ GAMES.racer={
     var spdFont=38+clamp((g.speed-150)/160,0,1)*7;
     c.fillStyle=g.speed>248?'#fca5a5':(g.speed>195?'#fde68a':'#fff');
     c.font='700 '+spdFont+'px "JetBrains Mono",monospace';c.textAlign='right';
-    c.fillText(Math.round(g.speedDisp!==undefined?g.speedDisp:g.speed),W/2+20,H-48);
-    c.textAlign='left';c.font='600 14px "Chakra Petch",sans-serif';c.fillStyle='#e2e8f0';
-    c.fillText('km/h',W/2+27,H-48);
+    /* acompanha o carro: ponto ao lado direito dele, projetado na tela */
+    var vp=R.player.group.position.clone();vp.x+=1.5;vp.y+=1.05;vp.project(R.camera);
+    var vx2=clamp((vp.x+1)/2*W,60,W-110),vy2=clamp((1-vp.y)/2*H,70,H-125);
+    var vTxt=String(Math.round(g.speedDisp!==undefined?g.speedDisp:g.speed));
+    c.textAlign='left';c.fillText(vTxt,vx2,vy2);
+    var vLarg=c.measureText(vTxt).width;
+    c.font='600 14px "Chakra Petch",sans-serif';c.fillStyle='#e2e8f0';
+    c.fillText('km/h',vx2+vLarg+6,vy2);
     c.restore();
     /* drift: ângulo, calor e o que fazer agora (contraesterçar) */
     if(g.driftPhase>0||g.spinT>0){
