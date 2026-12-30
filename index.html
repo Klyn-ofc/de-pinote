@@ -479,7 +479,7 @@ function ensureAudio(){
       }catch(e){audioVerb=null;}
     }catch(e){}
   }
-  if(audioCtx&&audioCtx.state!=='running'){var rp=audioCtx.resume();if(rp&&rp.catch)rp.catch(function(){});}
+  if(audioCtx&&audioCtx.state==='suspended'){var rp=audioCtx.resume();if(rp&&rp.catch)rp.catch(function(){});}
   if(audioCtx)loadSamples(); /* gesto do jogador: pode baixar os CC0 */
 }
 function audioOut(){return audioMaster||audioCtx.destination;}
@@ -644,10 +644,6 @@ window.addEventListener('keydown',function(e){
 });
 window.addEventListener('keyup',function(e){var k=KEYMAP[e.code];if(k)keys[k]=false;});
 window.addEventListener('pointerdown',function(){ensureAudio();},{passive:true});
-/* no toque, o navegador só libera áudio ao soltar o dedo */
-['pointerup','touchend','click'].forEach(function(ev){window.addEventListener(ev,function(){ensureAudio();},{capture:true,passive:true});});
-/* iPhone: tocar mesmo com a chave de silencioso ligada */
-try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
 window.addEventListener('blur',function(){
   keys={};vkeys={};
   document.querySelectorAll('.tbtn.pressed').forEach(function(b){b.classList.remove('pressed');});
@@ -986,7 +982,7 @@ function showIntro(){
   }
   syncViewport();drawFrame();updateRecords();updateLandscapeUI();
   showOverlay(current.title,
-    current.intro+'<p>'+IC.star+' Recorde da sessão: <strong>'+fmt(records.racer)+' pts</strong> &nbsp;·&nbsp; '+(soundOn?IC.soundOn+' som ligado':IC.soundOff+' som desligado')+' &nbsp;·&nbsp; v19 · motor</p>',
+    current.intro+'<p>'+IC.star+' Recorde da sessão: <strong>'+fmt(records.racer)+' pts</strong> &nbsp;·&nbsp; '+(soundOn?IC.soundOn+' som ligado':IC.soundOff+' som desligado')+' &nbsp;·&nbsp; v20 · motor</p>',
     [{label:IC.landscape+'Jogar em paisagem',sub:'tela cheia, celular deitado',primary:true,action:function(){requestLandscape();play();}},
      {label:IC.play+'Jogar assim mesmo',action:play}]);
 }
@@ -4215,11 +4211,14 @@ function engineUpdate(dt){
     (400+g.speed*3.1+throttle*1050+Math.max(load,0)*420+(g.nitroOn?520:0))*
     (g.braking?.8:1)*coastClose,300,3300),t,.06);
   e.filt.Q.setTargetAtTime(2.1+throttle*1.3,t,.1);
-  /* carro em primeiro plano: lenta audível, aceleração cheia */
+  /* carro em primeiro plano: lenta audível, aceleração cheia, com
+     piso audível sempre que jogando (nem troca de marcha nem soltar
+     o W deixam o motor sumir) */
   var sampleMix=(e.layers&&(e.layers.low||e.layers.civicIdle))?.6:1;
-  e.gain.gain.setTargetAtTime(on?(.105+throttle*.115+
+  var synthVol=on?(.105+throttle*.115+
     clamp(g.speed/300,0,1)*.045+(g.nitroOn?.035:0)+
-    (g.driftPhase>0?.012:0))*cut*(g.braking?.85:1)*sampleMix:0,t,.055);
+    (g.driftPhase>0?.012:0))*cut*(g.braking?.85:1)*sampleMix:0;
+  e.gain.gain.setTargetAtTime(on?Math.max(synthVol,.07):0,t,.055);
   /* motor gravado: pitch segue a rotação, crossfade entre faixas,
      corte seco na troca de marcha (cut) igual ao sintetizado */
   if(e.layers){
@@ -4238,16 +4237,18 @@ function engineUpdate(dt){
     if(L.high){L.high.src.playbackRate.setTargetAtTime(clamp(rpm/76,.62,2.8),t,.045);
       L.high.gain.gain.setTargetAtTime(engVol*wHigh*1.25,t,.05);
       L.high.filt.frequency.setTargetAtTime(3600+throttle*5000+(g.nitroOn?2000:0),t,.07);}
-    /* Civic gravado: lenta manda embaixo, aceleração entra com o pé */
+    /* Civic gravado: lenta manda embaixo e nunca zera de vez (piso
+       no crossfade), aceleração entra com o pé mas segura um resto
+       no freio motor — sem buraco lenta -> aceleração -> soltar */
     if(L.civicIdle){
       L.civicIdle.src.playbackRate.setTargetAtTime(clamp(rpm/62,.6,1.9),t,.05);
       L.civicIdle.gain.gain.setTargetAtTime(
-        on?engVol*clamp(1-rpmT*1.35,0,1)*1.05:0,t,.05);
+        on?engVol*clamp(1-rpmT*1.35,.16,1)*1.05:0,t,.05);
     }
     if(L.civicRev){
       L.civicRev.src.playbackRate.setTargetAtTime(clamp(rpm/95,.65,2.3),t,.05);
       L.civicRev.gain.gain.setTargetAtTime(
-        on?engVol*throttle*(.4+clamp(rpmT*1.5,0,1)*.6)*.9:0,t,.05);
+        on?engVol*(.3+.7*throttle)*(.4+clamp(rpmT*1.5,0,1)*.6)*.9:0,t,.05);
     }
   }
   e.exhaust.filt.frequency.setTargetAtTime(220+rpm*2.9,t,.05);
@@ -4317,7 +4318,7 @@ function engineUpdate(dt){
   }
   var absAmt=(g.speed>136&&(g.grip<.9||g.brakeTime>.75))?brakeForce:0;
   var absPulse=absAmt>0?(Math.sin(g.time*Math.PI*2*9)>0?1:.18):0;
-  e.brakeAbs.gain.setTargetAtTime(absAmt*.04*absPulse,t,.012);
+  e.brakeAbs.gain.gain.setTargetAtTime(absAmt*.04*absPulse,t,.012);
   e.burn.gain.gain.setTargetAtTime(on&&g.nitroOn?.095*g.flame:0,t,.06);
   /* eco: túnel cheio, centro entre prédios, neblina espalha */
   if(audioVerbWet)audioVerbWet.gain.setTargetAtTime(
@@ -5394,9 +5395,10 @@ GAMES.racer={
     g.score+=dt*g.speed*.55*(g.nitroOn?1.8:1)*(1-g.drift*.35);
     R.audioFrame++;R.audioDt+=dt;
     if(!R.off.audio&&R.audioFrame%2===0){ /* áudio a ~30 Hz basta */
-      try{engineUpdate(R.audioDt);}
-      catch(e){R.audioErrs=(R.audioErrs||0)+1;
-        if(R.audioErrs>240){R.off.audio=true;try{engineStop();}catch(e2){}}}
+      /* erro no motor nunca desliga o motor: conta p/ diagnóstico,
+         zera no acerto e segue tentando no próximo frame */
+      try{engineUpdate(R.audioDt);R.audioErrs=0;}
+      catch(e){R.audioErrs=(R.audioErrs||0)+1;}
       R.audioDt=0;
     }
     /* trajetória: no drift a velocidade lateral nasce do ângulo e
