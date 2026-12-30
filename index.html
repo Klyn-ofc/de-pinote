@@ -479,7 +479,7 @@ function ensureAudio(){
       }catch(e){audioVerb=null;}
     }catch(e){}
   }
-  if(audioCtx&&audioCtx.state==='suspended'){var rp=audioCtx.resume();if(rp&&rp.catch)rp.catch(function(){});}
+  if(audioCtx&&audioCtx.state!=='running'){var rp=audioCtx.resume();if(rp&&rp.catch)rp.catch(function(){});}
   if(audioCtx)loadSamples(); /* gesto do jogador: pode baixar os CC0 */
 }
 function audioOut(){return audioMaster||audioCtx.destination;}
@@ -644,6 +644,10 @@ window.addEventListener('keydown',function(e){
 });
 window.addEventListener('keyup',function(e){var k=KEYMAP[e.code];if(k)keys[k]=false;});
 window.addEventListener('pointerdown',function(){ensureAudio();},{passive:true});
+/* no toque, o navegador só libera áudio ao soltar o dedo */
+['pointerup','touchend','click'].forEach(function(ev){window.addEventListener(ev,function(){ensureAudio();},{capture:true,passive:true});});
+/* iPhone: tocar mesmo com a chave de silencioso ligada */
+try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
 window.addEventListener('blur',function(){
   keys={};vkeys={};
   document.querySelectorAll('.tbtn.pressed').forEach(function(b){b.classList.remove('pressed');});
