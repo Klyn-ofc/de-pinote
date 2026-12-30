@@ -2306,8 +2306,8 @@ function initThree(){
   renderer.setSize(W,H,false);
   /* 4) mapa de sombras suave, redesenhado 1x por quadro e
      reaproveitado pelo reflexo planar e pelo passe principal */
-  renderer.shadowMap.enabled=false;
-  renderer.shadowMap.autoUpdate=false;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate=true;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
   var scene=new THREE.Scene();
   scene.background=new THREE.Color(0x0a1024);
@@ -3131,7 +3131,7 @@ function buildEnvScene(){
   var env=new THREE.Scene();
   var skyGeo=new THREE.SphereGeometry(50,24,14);
   var cols=[],posA=skyGeo.attributes.position;
-  var top=new THREE.Color(0x101c3e),hor=new THREE.Color(0x2b3d66),low=new THREE.Color(0x141a26);
+  var top=new THREE.Color(0x24366e),hor=new THREE.Color(0xc9785a),low=new THREE.Color(0x172436);
   for(var i=0;i<posA.count;i++){
     var t=clamp(posA.getY(i)/50,-1,1);
     var c=t>0?hor.clone().lerp(top,Math.pow(t,.6)):hor.clone().lerp(low,Math.pow(-t,.5));
@@ -3153,7 +3153,7 @@ function buildEnvScene(){
   panel(0xff4d6d,2,2.4,10,-20,10,-6,Math.PI/2);  /* neon rosa */
   panel(0x22d3ee,1.8,2.4,9,20,9,-16,-Math.PI/2);  /* neon ciano */
   panel(0xfbbf24,1.6,2.4,8,20,8,10,-Math.PI/2);   /* neon âmbar */
-  panel(0x9db8e8,1.1,44,3,0,4,-40,0);              /* brilho do horizonte */
+  panel(0xffa45c,2.4,44,3,0,4,-40,0);panel(0xffd29a,6,5,5,10,9,-38,0);              /* brilho do horizonte */
   return env;
 }
 /* 10) material de luz volumétrica: cone aditivo com queda ao
@@ -3444,7 +3444,7 @@ function buildPost(){
    resolução interna contínua (resScale) dentro de cada nível —
    baixa a resolução antes de cortar efeito, e só sobe com folga */
 function renderSize(q){
-  var base=q===2?1024:(q===1?768:480);
+  var base=q===2?1280:(q===1?1024:480);
   var w=Math.max(360,Math.round(base*(R&&R.resScale?R.resScale:1)));
   return{w:w,h:Math.round(w*H/W)};
 }
@@ -4793,7 +4793,7 @@ function applyDayCycle(){
   if(!R||!g)return;
   var dp=g.dp||districtInfo(g.dist);
   var wth=g.weather||weatherState('cloudy');
-  var phase=(.30+g.time/240)%1;
+  var phase=(.47+g.time/480)%1;
   var elev=Math.sin(phase*Math.PI*2);
   var daylight=clamp(elev*1.7+.28,0,1);
   var sunset=clamp(1-Math.abs(elev)*3.4,0,1)*clamp((elev+.18)/.18,0,1);
@@ -5189,7 +5189,7 @@ GAMES.racer={
        natural) — nada de troca instantânea de faixa. Em alta a
        resposta fica um pouco mais pesada e precisa. */
     var steerShaped=Math.sign(steerRaw)*Math.pow(Math.abs(steerRaw),1.14);
-    var steerOmega=lerp(13.8,11.2,clamp(g.speed/230,0,1));
+    var steerOmega=lerp(21,17,clamp(g.speed/230,0,1));
     g.steerVel=(g.steerVel||0)+((steerShaped-(g.steerInput||0))*
       steerOmega*steerOmega-2*.94*steerOmega*(g.steerVel||0))*dt;
     g.steerInput=clamp((g.steerInput||0)+g.steerVel*dt,-1.08,1.08);
@@ -5410,7 +5410,7 @@ GAMES.racer={
        aceleração lateral limitada (transferência de peso) — ágil
        em baixa, precisa em alta, retorno ao centro sem tranco */
     var latMax=(5.5+1.9*clamp(g.speed/220,0,1))*(.86+.14*g.grip);
-    var latAccelMax=lerp(16.5,13,clamp(g.speed/230,0,1))*(.82+.18*g.grip);
+    var latAccelMax=lerp(32,25,clamp(g.speed/230,0,1))*(.82+.18*g.grip);
     if(g.gripRecovery>0)latAccelMax*=.62;
     var latTarget;
     if(g.driftPhase>0||g.spinT>0){
@@ -5424,11 +5424,11 @@ GAMES.racer={
       latTarget=steer*latMax;
       g.driftLatVel=g.vx;
     }
-    var desiredLatA=clamp((latTarget-g.vx)*3.1,-latAccelMax,latAccelMax);
-    g.latAccel=lerp(g.latAccel||0,desiredLatA,1-Math.exp(-dt*9));
+    var desiredLatA=clamp((latTarget-g.vx)*6,-latAccelMax,latAccelMax);
+    g.latAccel=lerp(g.latAccel||0,desiredLatA,1-Math.exp(-dt*18));
     g.vx+=g.latAccel*dt;
     /* centrífuga não some no drift: empurra pra fora e cobra a linha */
-    var centFactor=g.driftPhase>0?.84:(intoCurve?.5:.88);
+    var centFactor=g.driftPhase>0?.84:(intoCurve?.36:.64);
     g.vx+=-curvEff*v*v*.38*centFactor/Math.pow(g.grip,.7)*dt;
     g.px+=g.vx*dt;
     if(g.px<-dp.clamp||g.px>dp.clamp){
@@ -5462,7 +5462,7 @@ GAMES.racer={
     if(anim&&R.player.sprung){
       var elevF=elevDiff(2.2)-elevDiff(-2.2);
       var elevAvg=(elevDiff(1.6)+elevDiff(-1.6))*.5;
-      var rollTarget=clamp((g.latAccel||0)*.0042+curvEff*v*v*.0016-
+      var rollTarget=clamp((g.latAccel||0)*.0024+curvEff*v*v*.0016-
         g.driftAngle*.1,-.06,.06);
       var pitchTarget=clamp(-(g.accelSm||0)*.0016+(g.braking?.03:0)+
         (g.shiftCut>0?.012:0)-Math.atan2(elevF,4.4)*.55,-.048,.06);
@@ -5699,7 +5699,7 @@ GAMES.racer={
     if(R.refl){
       var reflOp=(R.reflBaseOp||.34)*(1-.45*dp.tunnel)*
         (.78+.3*(1-R.dayEff))*(.38+.72*g.weather.wet);
-      R.refl.mat.uniforms.uOpacity.value=reflOp;
+      reflOp=Math.min(.75,reflOp*1.35);R.refl.mat.uniforms.uOpacity.value=reflOp;
       if(R.refl.sideMats)R.refl.sideMats.forEach(function(m){
         m.uniforms.uOpacity.value=reflOp;});
     }
