@@ -2229,7 +2229,7 @@ function buildCar(color,type,isPlayer){
     sideRep.position.set(sd*(Wd/2+.02),.78,-wheelZ+.25);grp.add(sideRep);
   });
   /* sombra de contato (oclusão): ancora o carro no asfalto */
-  var contactMat=aoMat(isPlayer?.68:.58,'car');
+  var contactMat=aoMat(isPlayer?.84:.7,'car');
   var contact=new THREE.Mesh(new THREE.PlaneGeometry(Wd*1.3,L*1.04),contactMat);
   contact.rotation.x=-Math.PI/2;contact.position.y=.03;contact.renderOrder=3;
   grp.add(contact);if(R&&R.noReflect)R.noReflect.push(contact);
@@ -2349,9 +2349,9 @@ function initThree(){
   var moon=new THREE.DirectionalLight(0xa8c0ff,.72);
   moon.position.set(22,34,14);moon.castShadow=true;
   moon.shadow.mapSize.set(quality===2?2048:1024,quality===2?2048:1024);
-  moon.shadow.radius=6;
-  moon.shadow.camera.left=-36;moon.shadow.camera.right=36;
-  moon.shadow.camera.top=44;moon.shadow.camera.bottom=-44;
+  moon.shadow.radius=2;
+  moon.shadow.camera.left=-22;moon.shadow.camera.right=22;
+  moon.shadow.camera.top=28;moon.shadow.camera.bottom=-28;
   moon.shadow.camera.near=4;moon.shadow.camera.far=140;moon.shadow.bias=-.0002;moon.shadow.normalBias=.09;
   scene.add(moon);scene.add(moon.target);moon.target.position.set(0,0,-14);
   R.moon=moon;
@@ -3481,7 +3481,7 @@ function applyQuality(q){
   }
   if(R.rainGeo)R.rainGeo.setDrawRange(0,q===2?1200:(q===1?820:250));
   if(R.moon){
-    var ms=q===2?1024:512;
+    var ms=q===2?2048:1024;
     if(R.moon.shadow.mapSize.x!==ms){
       R.moon.shadow.mapSize.set(ms,ms);
       if(R.moon.shadow.map){R.moon.shadow.map.dispose();R.moon.shadow.map=null;}
@@ -6257,7 +6257,7 @@ GAMES.racer={
       c.fillText((emS?'CURVA EM S ':'CURVA AMPLA ')+arrows+'  até '+rec+' km/h',W/2,90);
       c.restore();
     }
-    if(state==='playing'&&g.spinT<=0&&
+    if(state==='playing'&&g.spinT<=0&&!g.throttle&&
        ((g.speed<38&&g.dist<260)||g.speed<10)){
       c.save();
       var iw=Math.min(520,W*.86);
