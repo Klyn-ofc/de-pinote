@@ -1103,17 +1103,13 @@ function weatherState(name){
 }
 function updateWeather(dt){
   var w=g.weather;
-  w.timer-=dt;
-  if(w.timer<=0){
-    var opts=WEATHERS[w.targetName].next;
-    w.fromName=w.targetName;
-    w.targetName=opts[irand(0,opts.length-1)];
-    w.timer=rand(44,78);
-    if(w.targetName!==w.fromName){
-      g.weatherToast=WEATHERS[w.targetName].label;
-      g.weatherToastSub=WEATHERS[w.targetName].sub;
-      g.weatherToastT=4.2;
-    }
+  var plano=['cloudy','rain','clear','storm','cloudy','clear'];
+  var novo=plano[Math.floor(g.dist/DISTRICT_LEN)%plano.length];
+  if(novo!==w.targetName){
+    w.fromName=w.targetName;w.targetName=novo;
+    g.weatherToast=WEATHERS[novo].label;
+    g.weatherToastSub=WEATHERS[novo].sub;
+    g.weatherToastT=4.2;
   }
   var target=WEATHERS[w.targetName];
   var k=1-Math.exp(-dt/7.5); /* transição longa e legível */
@@ -2319,7 +2315,7 @@ function initThree(){
      neon) vira o mapa de ambiente — reflexos coerentes com a rua */
   try{
     var pmrem=new THREE.PMREMGenerator(renderer);
-    scene.environment=pmrem.fromScene(buildEnvScene(),.06).texture;
+    scene.userData.envNoite=pmrem.fromScene(buildEnvScene(false),.06).texture;scene.userData.envSol=pmrem.fromScene(buildEnvScene(true),.06).texture;scene.environment=scene.userData.envSol;
     if('environmentIntensity' in scene)scene.environmentIntensity=.64;
     pmrem.dispose();
   }catch(e){}
@@ -3127,11 +3123,11 @@ function updateSkidMarks(){
 /* 5) cena de ambiente procedural pro IBL: cúpula de céu noturno,
    lua, duas fileiras de postes quentes e painéis neon — é isso
    que a pintura envernizada e o asfalto molhado refletem */
-function buildEnvScene(){
+function buildEnvScene(quente){
   var env=new THREE.Scene();
   var skyGeo=new THREE.SphereGeometry(50,24,14);
   var cols=[],posA=skyGeo.attributes.position;
-  var top=new THREE.Color(0x24366e),hor=new THREE.Color(0xc9785a),low=new THREE.Color(0x172436);
+  var top=new THREE.Color(quente?0x24366e:0x101c3e),hor=new THREE.Color(quente?0xc9785a:0x2b3d66),low=new THREE.Color(quente?0x172436:0x141a26);
   for(var i=0;i<posA.count;i++){
     var t=clamp(posA.getY(i)/50,-1,1);
     var c=t>0?hor.clone().lerp(top,Math.pow(t,.6)):hor.clone().lerp(low,Math.pow(-t,.5));
@@ -3153,7 +3149,7 @@ function buildEnvScene(){
   panel(0xff4d6d,2,2.4,10,-20,10,-6,Math.PI/2);  /* neon rosa */
   panel(0x22d3ee,1.8,2.4,9,20,9,-16,-Math.PI/2);  /* neon ciano */
   panel(0xfbbf24,1.6,2.4,8,20,8,10,-Math.PI/2);   /* neon âmbar */
-  panel(0xffa45c,2.4,44,3,0,4,-40,0);panel(0xffd29a,6,5,5,10,9,-38,0);              /* brilho do horizonte */
+  if(quente){panel(0xffa45c,2.4,44,3,0,4,-40,0);panel(0xffd29a,6,5,5,10,9,-38,0);}else panel(0x9db8e8,1.1,44,3,0,4,-40,0);              /* brilho do horizonte */
   return env;
 }
 /* 10) material de luz volumétrica: cone aditivo com queda ao
@@ -4793,7 +4789,7 @@ function applyDayCycle(){
   if(!R||!g)return;
   var dp=g.dp||districtInfo(g.dist);
   var wth=g.weather||weatherState('cloudy');
-  var phase=(.47+g.time/480)%1;
+  var phase=(.47+g.dist/(DISTRICT_LEN*6))%1;
   var elev=Math.sin(phase*Math.PI*2);
   var daylight=clamp(elev*1.7+.28,0,1);
   var sunset=clamp(1-Math.abs(elev)*3.4,0,1)*clamp((elev+.18)/.18,0,1);
@@ -4802,6 +4798,7 @@ function applyDayCycle(){
   /* brilho noturno: cresce no entardecer, sem salto ao escurecer */
   var nightGlow=clamp(night*1.12+sunset*.28,0,1)*(1-dp.tunnel*.35);
   R.daylight=daylight;R.dayEff=deff;R.sunset=sunset;R.nightGlow=nightGlow;
+  if(R.scene.userData.envSol){var ev=sunset>.3?R.scene.userData.envSol:R.scene.userData.envNoite;if(R.scene.environment!==ev)R.scene.environment=ev;}
   var weatherFog=lerp(1,wth.fogMul,1-dp.tunnel*.72);
   R.scene.fog.color.copy(dp.fog).lerp(R.dayFog,deff*.88)
     .lerp(R.sunsetFog,sunset*.38*(1-dp.tunnel))
@@ -6182,6 +6179,7 @@ GAMES.racer={
     if(g.dp){
       c.save();
       var dw=Math.min(292,W*.42);
+      c.translate(4,4);c.scale(.66,.66);c.translate(-14,-14);
       c.fillStyle='rgba(6,9,22,.62)';rr(c,14,14,dw,58,14);c.fill();
       c.strokeStyle='rgba(251,191,36,.45)';c.lineWidth=1.5;rr(c,14,14,dw,58,14);c.stroke();
       c.textAlign='left';
@@ -6200,14 +6198,16 @@ GAMES.racer={
       var wl=WEATHERS[g.weather.targetName].label;
       c.font='700 13px "Chakra Petch",sans-serif';
       var ww=Math.max(132,c.measureText(wl).width+34);
+      c.save();c.translate(W-4,4);c.scale(.66,.66);c.translate(14-W,-14);
       c.fillStyle='rgba(6,9,22,.55)';rr(c,W-ww-14,14,ww,34,12);c.fill();
       c.strokeStyle='rgba(125,211,252,.4)';c.lineWidth=1.2;
       rr(c,W-ww-14,14,ww,34,12);c.stroke();
       c.fillStyle='#dbeafe';c.textAlign='center';
-      c.fillText(wl,W-ww/2-14,36);
+      c.fillText(wl,W-ww/2-14,36);c.restore();
       if(g.weatherToastT>0&&g.bannerT<=0){
         c.globalAlpha=clamp(g.weatherToastT/.6,0,1);
         var tw=Math.min(430,W*.78);
+        c.translate(W-4,32);c.scale(.5,.5);c.translate(-(W/2+tw/2),-68);
         c.fillStyle='rgba(8,20,36,.84)';rr(c,W/2-tw/2,68,tw,58,16);c.fill();
         c.strokeStyle='rgba(125,211,252,.75)';c.lineWidth=1.8;
         rr(c,W/2-tw/2,68,tw,58,16);c.stroke();
@@ -6226,6 +6226,7 @@ GAMES.racer={
       c.globalAlpha=Math.min(clamp(g.bannerT/.5,0,1),bannerEase);
       var bw=Math.min(560,W*.86);
       var by=84-(1-bannerEase)*26;
+      c.translate(W-4,32);c.scale(.48,.48);c.translate(-(W/2+bw/2),-84);
       c.fillStyle='rgba(8,11,26,.86)';rr(c,W/2-bw/2,by,bw,74,18);c.fill();
       c.strokeStyle='#fbbf24';c.lineWidth=2.5;rr(c,W/2-bw/2,by,bw,74,18);c.stroke();
       c.textAlign='center';
@@ -6270,34 +6271,15 @@ GAMES.racer={
     }
     /* velocímetro + nitro: centro inferior com margem segura,
        inteiro em paisagem e retrato, longe dos botões dos cantos */
-    var sx=W/2-105;
-    c.fillStyle='rgba(6,9,22,.58)';rr(c,sx,H-122,210,88,16);c.fill();
-    c.strokeStyle='rgba(255,255,255,.16)';c.lineWidth=1.5;rr(c,sx,H-122,210,88,16);c.stroke();
+    var sx=W/2-105; /* ainda usado pelo painel de drift */
+    c.save();c.shadowColor='rgba(0,0,0,.85)';c.shadowBlur=6;c.shadowOffsetY=2;
     var spdFont=38+clamp((g.speed-150)/160,0,1)*7;
     c.fillStyle=g.speed>248?'#fca5a5':(g.speed>195?'#fde68a':'#fff');
     c.font='700 '+spdFont+'px "JetBrains Mono",monospace';c.textAlign='right';
-    c.fillText(Math.round(g.speedDisp!==undefined?g.speedDisp:g.speed),sx+134,H-74);
-    c.font='600 14px "Chakra Petch"';c.fillStyle='#a7b0d6';c.fillText('km/h',sx+196,H-74);
-    var gearNow=1;
-    for(var gi2=0;gi2<GEAR_TOPS.length;gi2++)if(g.speed>GEAR_TOPS[gi2])gearNow=gi2+2;
-    c.textAlign='left';c.fillStyle='#67e8f9';
-    c.font='700 15px "Chakra Petch",sans-serif';
-    c.fillText('M'+Math.min(gearNow,6),sx+16,H-76);
-    c.fillStyle='rgba(255,255,255,.2)';rr(c,sx+16,H-62,178,13,7);c.fill();
-    var ng=c.createLinearGradient(sx+16,0,sx+194,0);ng.addColorStop(0,'#38bdf8');ng.addColorStop(1,'#fbbf24');
-    c.fillStyle=g.nitroOn?'#fde68a':ng;rr(c,sx+16,H-62,178*clamp((g.nitroDisp!==undefined?g.nitroDisp:g.nitro)/100,0,1),13,7);c.fill();
-    c.fillStyle='#0b1020';c.font='700 10.5px "Chakra Petch"';c.textAlign='left';
-    c.fillText('NITRO',sx+22,H-51.5);
-    if(g.braking){
-      c.fillStyle='#fda4af';c.font='700 11px "Chakra Petch",sans-serif';
-      c.textAlign='right';c.fillText('FREIO',sx+194,H-51.5);
-    }else if(g.throttleSm>.12){
-      c.fillStyle='#6ee7b7';c.font='700 11px "Chakra Petch",sans-serif';
-      c.textAlign='right';c.fillText('ACELERA',sx+194,H-51.5);
-    }else if(g.coasting){
-      c.fillStyle='#a7b0d6';c.font='700 11px "Chakra Petch",sans-serif';
-      c.textAlign='right';c.fillText('freio motor',sx+194,H-51.5);
-    }
+    c.fillText(Math.round(g.speedDisp!==undefined?g.speedDisp:g.speed),W/2+20,H-48);
+    c.textAlign='left';c.font='600 14px "Chakra Petch",sans-serif';c.fillStyle='#e2e8f0';
+    c.fillText('km/h',W/2+27,H-48);
+    c.restore();
     /* drift: ângulo, calor e o que fazer agora (contraesterçar) */
     if(g.driftPhase>0||g.spinT>0){
       c.save();
