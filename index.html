@@ -544,6 +544,44 @@ body.overlay-open .controls{display:none!important}
   .mode-btn small{font-size:10.5px}
   .menu-hero{min-height:680px}
 }
+/* ===== carreira estilo Traffic Rider (v40): fases por distrito ===== */
+.panel.career{max-width:680px;text-align:left;touch-action:pan-y;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.panel.career h3{text-align:center}
+.career-sub{text-align:center}
+.career-chapter{margin-top:16px}
+.career-chapter h4{font-family:"Chakra Petch",sans-serif;font-size:15px;
+  letter-spacing:.06em;color:#fde68a;margin:0 0 8px;display:flex;
+  justify-content:space-between;gap:10px;flex-wrap:wrap}
+.career-chapter h4 span{color:#a7b0d6;font-size:12.5px;letter-spacing:0}
+.mission-list{display:grid;gap:7px}
+.mission-btn{display:flex;align-items:center;gap:11px;width:100%;min-height:52px;
+  text-align:left;cursor:pointer;border-radius:13px;padding:8px 12px;
+  border:1px solid #3a489c;color:#eef1ff;
+  background:linear-gradient(180deg,rgba(40,51,110,.92),rgba(29,38,87,.92));
+  font-family:"Archivo",sans-serif;transition:transform .12s ease,filter .15s ease}
+.mission-btn:hover:not(:disabled){filter:brightness(1.16);transform:translateY(-1px)}
+.mission-btn:disabled{opacity:.45;cursor:not-allowed}
+.mission-btn .m-num{flex:none;width:38px;height:38px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Bungee","Chakra Petch",sans-serif;font-size:15px;
+  background:linear-gradient(160deg,#ffe066,#f59e0b);color:#2a1402}
+.mission-btn.done .m-num{background:linear-gradient(160deg,#6ee7b7,#059669);color:#052e16}
+.mission-btn .m-txt{flex:1;min-width:0}
+.mission-btn .m-txt b{display:block;font-size:14.5px;line-height:1.25}
+.mission-btn .m-txt small{display:block;color:#a7b0d6;font-size:12px;margin-top:2px}
+.mission-btn .m-stars{flex:none;color:#fbbf24;font-size:14px;letter-spacing:2px}
+.mission-btn .m-stars .off{color:rgba(255,255,255,.22)}
+.mission-btn .m-reward{flex:none;font-family:"Chakra Petch",sans-serif;
+  font-weight:700;color:#fde68a;font-size:13.5px;white-space:nowrap}
+.career-stars-big{font-size:40px;letter-spacing:8px;color:#fbbf24;
+  text-align:center;line-height:1.2;text-shadow:0 0 26px rgba(251,191,36,.5)}
+.career-stars-big .off{color:rgba(255,255,255,.18);text-shadow:none}
+@media(max-width:700px){
+  .mode-row{grid-template-columns:1fr 1fr}
+  .mission-btn .m-reward{display:none}
+  .panel.career{padding:18px 14px 16px}
+}
 /* ===== v32 · HUD limpo no celular =====
    Mobile (retrato e paisagem): só o essencial na tela.
    Os cards DOM (pontos/velocidade/distância/blindagem) somem —
@@ -947,6 +985,7 @@ body.overlay-open .controls{display:none!important}
       <h1>DE <span class="hl">PINOTE</span></h1>
       <p class="menu-tag">Recife de ponta a ponta. Só falta correr.</p>
       <div class="mode-row" role="radiogroup" aria-label="Modo de jogo">
+        <button type="button" class="mode-btn" data-mode="carreira" role="radio" aria-checked="false">CARREIRA<small>40 fases pelo Recife · objetivo e recompensa</small></button>
         <button type="button" class="mode-btn on" data-mode="infinito" role="radio" aria-checked="true">INFINITO<small>batidas quebram o carro</small></button>
         <button type="button" class="mode-btn" data-mode="treino" role="radio" aria-checked="false">TREINAMENTO<small>sem moedas, sem quebrar</small></button>
         <button type="button" class="mode-btn" data-mode="racha" role="radio" aria-checked="false">RACHA<small>posição contra os 5 rivais</small></button>
@@ -964,7 +1003,7 @@ body.overlay-open .controls{display:none!important}
       <div class="stats menu-stats">
         <span class="stat-chip coin-chip"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/></svg></span><span id="coinChip"><b>0</b>&nbsp;moedas na garagem</span></span>
         <span class="stat-chip record-chip"><span class="ic"><svg class="icn fill" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></span><span id="recordChip">recorde da sessão: <b>0 pts</b></span></span>
-        <span class="stat-chip menu-version">v38 · câmera e colisão</span>
+        <span class="stat-chip menu-version">v40 · carreira, prédios e rio</span>
       </div>
     </div>
   </header>
@@ -1021,7 +1060,7 @@ body.overlay-open .controls{display:none!important}
       <div class="how-item"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 15.5 6 9.8A2 2 0 0 1 7.9 8.3h8.2A2 2 0 0 1 18 9.8l1.5 5.7"/><path d="M3.5 15.5h17V19h-2.4M3.5 19h2.4"/><circle cx="7.6" cy="17.7" r="1.7"/><circle cx="16.4" cy="17.7" r="1.7"/><path d="M9.3 17.7h5.4"/></svg></span><div><strong>No celular:</strong> segure o botão verde <strong>Acelera</strong> pra andar (soltou, o carro reduz no freio motor), os botões laterais pra dirigir, <strong>Freio</strong> pra ajustar antes da curva e <strong>Nitro</strong> pra soltar fogo. <strong>Arraste o dedo na pista</strong> pra olhar pros lados e pra trás (soltou, a câmera volta sozinha pra corrida) e <strong>pinça com dois dedos</strong> pra aproximar/afastar — dá pra girar a câmera com um dedo enquanto o outro segura o <strong>Acelera</strong>. No <strong>Drift</strong>, entre virando pra dentro e depois <strong>contraesterce</strong> (vire pro lado contrário) pra segurar o carro de lado sem rodar.</div></div>
       <div class="how-item"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10.5" rx="2"/><path d="M6 10.5h.01M10 10.5h.01M14 10.5h.01M18 10.5h.01M7.5 14.5h9"/></svg></span><div><strong>No PC:</strong> segure <kbd>W</kbd> ou <kbd>↑</kbd> pra acelerar (sem segurar, o carro não anda sozinho; soltou, reduz), <strong>scroll do mouse</strong> aproxima/afasta a câmera do carro (no celular, pinça na pista), <strong>segure o botão direito do mouse e arraste</strong> pra olhar pros lados e pra trás (soltou, a câmera volta sozinha pra corrida), <kbd>←</kbd><kbd>→</kbd> ou <kbd>A</kbd><kbd>D</kbd> dirige, <kbd>Shift</kbd> é o único nitro, <kbd>Espaço</kbd> drift/freio de mão, <kbd>↓</kbd> ou <kbd>S</kbd> freia, <kbd>E</kbd> buzina (segure pra sustentar; o trânsito reage). <kbd>P</kbd> ou <kbd>Esc</kbd> pausa. Drift custa velocidade: a linha limpa costuma ser mais rápida.</div></div>
       <div class="how-item"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15.5a4 4 0 1 1 .5-7.96A5 5 0 0 1 16.7 9 3.4 3.4 0 0 1 16 15.5H6.5z"/><path d="M8.5 18.4l-.8 2.3M12.5 18.4l-.8 2.3M16.5 18.4l-.8 2.3"/></svg></span><div><strong>Clima e pista:</strong> tempo limpo, nublado, chuva, temporal e neblina mudam aos poucos, junto do ciclo dia/noite. Chuva deixa o asfalto escorregadio e alonga a frenagem. As curvas são <strong>amplas e em sequência</strong>, com ladeiras e cristas; o trânsito dá seta e troca de faixa — às vezes em cima da hora! Batidas demais pro teu carro, acabou — cada modelo aguenta um tanto.</div></div>
-      <div class="how-item wide"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg></span><div><strong>Modos:</strong> <strong>Infinito</strong> (padrão) — batidas fortes quebram o carro (cada modelo aguenta um tanto: o Uno Mille sofre, o Opala é tanque; <strong>raspão lateral não conta</strong> na blindagem, só impacto forte), sem acelerar mais, e volta pro menu com o resumo. Encostou num NPC, ele <strong>desvia, balança e continua na pista</strong> — ninguém some na batida; <strong>Treinamento</strong> — sem ganhar moedas e batida não quebra; <strong>Racha</strong> — posição contra os 5 rivais como foco. <strong>Rivais e eventos:</strong> Mago Chefe, Nêgo Fumaça, Japa Peso, Roba Cena e Mascote Seaway largam contigo — carro de corrida com nome na pista, trocando de faixa e soltando nitro. Tua <strong>posição (ex.: 3º/6)</strong> fica no canto esquerdo e cada ultrapassagem paga <strong>+15 moedas</strong>. No caminho aparecem eventos: <strong>Blitz</strong> (passe pelo vão livre entre os cones sem bater), <strong>Entrega com tempo</strong> (chegue ao portal antes do relógio zerar) e <strong>Racha</strong> (fique na frente do rival desafiante pelo tempo da aposta). Recompensa cai direto no saldo da garagem.</div></div>
+      <div class="how-item wide"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg></span><div><strong>Modos:</strong> <strong>Carreira</strong> — 40 fases curtas estilo Traffic Rider, 5 por distrito: objetivo na tela com contador ao vivo (ultrapassar, passar raspando, coletar moedas, chegar no tempo, sem bater), recompensa em moedas, 1 a 3 estrelas e a próxima fase libera ao fechar a anterior; <strong>Infinito</strong> (padrão) — batidas fortes quebram o carro (cada modelo aguenta um tanto: o Uno Mille sofre, o Opala é tanque; <strong>raspão lateral não conta</strong> na blindagem, só impacto forte), sem acelerar mais, e volta pro menu com o resumo. Encostou num NPC, ele <strong>desvia, balança e continua na pista</strong> — ninguém some na batida; <strong>Treinamento</strong> — sem ganhar moedas e batida não quebra; <strong>Racha</strong> — posição contra os 5 rivais como foco. <strong>Rivais e eventos:</strong> Mago Chefe, Nêgo Fumaça, Japa Peso, Roba Cena e Mascote Seaway largam contigo — carro de corrida com nome na pista, trocando de faixa e soltando nitro. Tua <strong>posição (ex.: 3º/6)</strong> fica no canto esquerdo e cada ultrapassagem paga <strong>+15 moedas</strong>. No caminho aparecem eventos: <strong>Blitz</strong> (passe pelo vão livre entre os cones sem bater), <strong>Entrega com tempo</strong> (chegue ao portal antes do relógio zerar) e <strong>Racha</strong> (fique na frente do rival desafiante pelo tempo da aposta). Recompensa cai direto no saldo da garagem.</div></div>
       <div class="how-item wide"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/></svg></span><div id="howGarage"></div></div>
     </div>
   </section>
@@ -1092,6 +1131,7 @@ var FRASES={
 /* modos de jogo (v31): infinito é o padrão */
 var GAME_MODE='infinito';
 var GAME_MODES={
+  carreira:{label:'CARREIRA',desc:'40 fases curtas por distrito · objetivo, estrelas e moeda'},
   infinito:{label:'INFINITO',desc:'batidas quebram o carro · moedas valendo'},
   treino:{label:'TREINAMENTO',desc:'sem ganhar moedas · batida não quebra o carro'},
   racha:{label:'RACHA',desc:'posição contra Mago Chefe, Nêgo Fumaça, Japa Peso, Roba Cena e Mascote Seaway'}
@@ -1106,7 +1146,7 @@ function setGameMode(m){
   if(!GAME_MODES[m])return;
   GAME_MODE=m;syncModeSelectors();
   try{sfx('click');}catch(e){}
-  if(typeof gameReady!=='undefined'&&gameReady&&state==='ready'){
+  if(m!=='carreira'&&typeof gameReady!=='undefined'&&gameReady&&state==='ready'){
     try{initGame();menuCamDraw();}catch(e){}
   }
 }
@@ -1379,10 +1419,19 @@ window.addEventListener('keydown',function(e){
   }
   if(e.code==='KeyP'||e.code==='Escape'){togglePause();return;}
   /* atalhos de teste do Erik (só com tudo liberado; somem ao
-     publicar com GARAGE_TEST_UNLOCK=false): 7 blitz, 8 entrega, 9 racha */
+     publicar com GARAGE_TEST_UNLOCK=false): 5 sol limpo, 6 chuva
+     de dia, 7 blitz, 8 entrega, 9 racha, 0 piloto automático */
   if(typeof GARAGE_TEST_UNLOCK!=='undefined'&&GARAGE_TEST_UNLOCK&&
      window.__dePinote&&state==='playing'){
-    if(e.code==='Digit7')window.__dePinote.forceEvent('blitz');
+    if(e.code==='Digit5'){
+      window.__dePinote.setWeather('clear');
+      window.__dePinote.setDayPhase(.14);
+    }
+    else if(e.code==='Digit6'){
+      window.__dePinote.setWeather('rain');
+      window.__dePinote.setDayPhase(.2);
+    }
+    else if(e.code==='Digit7')window.__dePinote.forceEvent('blitz');
     else if(e.code==='Digit8')window.__dePinote.forceEvent('entrega');
     else if(e.code==='Digit9')window.__dePinote.forceEvent('racha');
     else if(e.code==='Digit0')window.__dePinote.toggleAutopilot();
@@ -1748,7 +1797,8 @@ function garageItem(cat,id){
   return list[0];
 }
 var PROGRESS_KEY='de-pinote-progressao-v1';
-var PROGRESS={coins:0,owned:[],equipped:{},beaterReset:false,garageV34:false};
+var PROGRESS={coins:0,owned:[],equipped:{},beaterReset:false,garageV34:false,
+  career:{unlocked:1,stars:{}}};
 /* ============================================================
    MODO DE TESTE — REGRA DO ERIK:
    - Versão de teste dele: GARAGE_TEST_UNLOCK=true (tudo
@@ -1792,6 +1842,15 @@ function loadProgress(){
     });
     /* v29: todo mundo (re)começa com o Civicão fudido uma vez —
        equipado volta ao surrado, moedas e itens comprados ficam */
+    if(data&&data.career&&typeof data.career==='object'){
+      var cu=Math.floor(data.career.unlocked);
+      if(isFinite(cu))PROGRESS.career.unlocked=Math.max(1,Math.min(40,cu));
+      if(data.career.stars&&typeof data.career.stars==='object')
+        Object.keys(data.career.stars).forEach(function(k){
+          var idx=parseInt(k,10),st=Math.floor(data.career.stars[k]);
+          if(idx>=0&&idx<40&&st>=1&&st<=3)PROGRESS.career.stars[idx]=st;
+        });
+    }
     if(data&&data.beaterReset)PROGRESS.beaterReset=true;
     if(data&&data.garageV34)PROGRESS.garageV34=true;
     if(!PROGRESS.beaterReset){
@@ -2100,7 +2159,8 @@ function showIntro(){
     '<div class="menu-panel-in"><p class="menu-tag">Recife de ponta a ponta. Só falta correr.</p>'+
     '<div class="menu-route" aria-label="Rota da corrida">'+route+'</div>'+
     '<div class="mode-row" role="radiogroup" aria-label="Modo de jogo">'+
-    [['infinito','batidas quebram o carro'],['treino','sem moedas, sem quebrar'],
+    [['carreira','40 fases · objetivo e recompensa'],
+     ['infinito','batidas quebram o carro'],['treino','sem moedas, sem quebrar'],
      ['racha','posição contra os 5 rivais']].map(function(md){
       var m=md[0];
       return '<button type="button" class="mode-btn'+(GAME_MODE===m?' on':'')+
@@ -2110,13 +2170,17 @@ function showIntro(){
     '<div class="menu-foot"><span>'+IC.coin+' <strong>'+coinBalanceLabel()+' moedas</strong></span>'+
     '<span>'+IC.star+' recorde <strong>'+fmt(records.racer)+' pts</strong></span>'+
     '<span>'+(soundOn?IC.soundOn+' som ligado':IC.soundOff+' som desligado')+'</span>'+
-    '<span class="menu-version">v38 · câmera e colisão</span></div>'+
+    '<span class="menu-version">v40 · carreira, prédios e rio</span></div>'+
     '<details><summary>Como correr</summary>'+current.intro+'</details></div>',
     [{label:IC.landscape+'Jogar',sub:'paisagem, tela cheia · celular deitado',primary:true,
-      action:function(){requestLandscape();play();}},
+      action:function(){
+        if(GAME_MODE==='carreira'&&current.openCareer){current.openCareer();return;}
+        requestLandscape();play();}},
      {label:IC.garage+'Garagem',sub:(GARAGE_TEST_UNLOCK?'tudo liberado pra teste':fmt(PROGRESS.coins)+' moedas')+' · do Uno Mille ao Seal',cls:'garage-b',
       action:function(){if(current.openGarage)current.openGarage();}},
-     {label:IC.play+'Jogar assim mesmo',cls:'plain-b',action:play}],'menu');
+     {label:IC.play+'Jogar assim mesmo',cls:'plain-b',action:function(){
+        if(GAME_MODE==='carreira'&&current.openCareer){current.openCareer();return;}
+        play();}}],'menu');
   /* botões dentro do bloco do menu (o showOverlay cria .btns no fim) */
   var strayBtns=panel.querySelector(':scope > .btns');
   var menuFoot=panel.querySelector('.menu-foot');
@@ -2131,7 +2195,10 @@ function showIntro(){
     fn();
   };}
   var mp=document.getElementById('menuPlay');
-  if(mp)mp.addEventListener('click',go(function(){requestLandscape();play();}));
+  if(mp)mp.addEventListener('click',go(function(){
+    if(GAME_MODE==='carreira'&&current&&current.openCareer){
+      current.openCareer();return;}
+    requestLandscape();play();}));
   var mg=document.getElementById('menuGarage');
   if(mg)mg.addEventListener('click',go(function(){
     if(current&&current.openGarage)current.openGarage();}));
@@ -2196,12 +2263,12 @@ var DISTRICT_LEN=750;
 var DISTRICTS=[
  {name:'BOA VIAGEM',kind:'beach',sub:'avenida da praia: mar e coqueiro de um lado',clamp:6.3,laneScale:1.05,buildX:1.12,buildH:1.28,roadside:1,
   fog:0x0d2436,fogD:.0048,bg:0x0a1a2c,hemi:1.34,exposure:1.05,rain:.9,topSpeed:248,gradeSat:1.14,gradeCon:1.06,gradeTemp:-.02,density:.8,trafficSpeed:1.04,obj:'coins',objN:6,accent:0x22d3ee,accent2:0xfde68a,lamp:0xd8ecff,neon:.5,musicShift:0},
- {name:'AV. GUARARAPES',kind:'guararapes',sub:'centro antigo: marquises e palmeiras',clamp:5.9,laneScale:.95,buildX:.94,buildH:1.12,roadside:1,
-  fog:0x1a1622,fogD:.0056,bg:0x100d18,hemi:1.2,exposure:1.02,rain:.95,topSpeed:228,gradeSat:1.06,gradeCon:1.1,gradeTemp:.1,density:1.15,trafficSpeed:.9,obj:'near',objN:2,accent:0xff9a3c,accent2:0xffd166,lamp:0xffb066,neon:.7,musicShift:2},
+ {name:'AV. GUARARAPES',kind:'guararapes',sub:'centro antigo: marquises e palmeiras',clamp:5.9,laneScale:.95,buildX:.86,buildH:1.34,roadside:1,
+  fog:0x1a1622,fogD:.0049,bg:0x100d18,hemi:1.28,exposure:1.02,rain:.95,topSpeed:228,gradeSat:1.06,gradeCon:1.1,gradeTemp:.1,density:1.15,trafficSpeed:.9,obj:'near',objN:2,accent:0xff9a3c,accent2:0xffd166,lamp:0xffb066,neon:.7,musicShift:2},
  {name:'PONTE DO GALO',kind:'galo',sub:'Duarte Coelho, com o Galo gigante do lado',clamp:6.0,laneScale:.96,buildX:1.65,buildH:1,roadside:1,
   fog:0x14203a,fogD:.0052,bg:0x0c1626,hemi:1.3,exposure:1.04,rain:1,topSpeed:240,gradeSat:1.16,gradeCon:1.07,gradeTemp:.05,density:.7,trafficSpeed:1.02,obj:'coins',objN:7,accent:0xff4d8d,accent2:0xfbbf24,lamp:0xffe2ae,neon:.65,musicShift:5},
- {name:'AV. CONDE DA BOA VISTA',kind:'conde',sub:'avenida comercial: loja, neon e ônibus',clamp:6.05,laneScale:1,buildX:.92,buildH:.88,roadside:1,
-  fog:0x101a38,fogD:.0054,bg:0x0a1024,hemi:1.26,exposure:1.03,rain:1,topSpeed:232,gradeSat:1.16,gradeCon:1.08,gradeTemp:.04,density:1.35,trafficSpeed:.86,obj:'near',objN:3,accent:0xff4d8d,accent2:0x22d3ee,lamp:0xffc98a,neon:1,musicShift:3},
+ {name:'AV. CONDE DA BOA VISTA',kind:'conde',sub:'avenida comercial: loja, neon e ônibus',clamp:6.05,laneScale:1,buildX:.84,buildH:1.2,roadside:1,
+  fog:0x101a38,fogD:.0048,bg:0x0a1024,hemi:1.32,exposure:1.03,rain:1,topSpeed:232,gradeSat:1.16,gradeCon:1.08,gradeTemp:.04,density:1.35,trafficSpeed:.86,obj:'near',objN:3,accent:0xff4d8d,accent2:0x22d3ee,lamp:0xffc98a,neon:1,musicShift:3},
  {name:'PONTE MAURÍCIO DE NASSAU',kind:'nassau',sub:'arcos iluminados sobre o Capibaribe',clamp:6.0,laneScale:.96,buildX:1.65,buildH:1,roadside:1,
   fog:0x0d2436,fogD:.0052,bg:0x0a1a2c,hemi:1.32,exposure:1.04,rain:1.05,topSpeed:242,gradeSat:1.1,gradeCon:1.06,gradeTemp:-.02,density:.72,trafficSpeed:1.03,obj:'coins',objN:7,accent:0x38bdf8,accent2:0xa5f3fc,lamp:0xcfe8ff,neon:.6,musicShift:7},
  {name:'MARCO ZERO',kind:'marco',sub:'prédios históricos e a rosa dos ventos',clamp:5.8,laneScale:.9,buildX:1.06,buildH:.44,roadside:1,
@@ -2313,7 +2380,8 @@ function roadYaw(ahead){return -Math.atan(centerSlope(g.dist+ahead));}
 function syncHud(){
   hudSet('score',fmt(g.score));
   hudSet('speed',Math.round(g.speedDisp!==undefined?g.speedDisp:g.speed)+' km/h');
-  hudSet('dist',(g.dist/1000).toFixed(2).replace('.',',')+' km');
+  hudSet('dist',g.mission?Math.round(g.dist-g.mStart)+' m':
+    (g.dist/1000).toFixed(2).replace('.',',')+' km');
   var hullMaxHud=currentCar().hull;hudSet('hull',IC.shield.repeat(Math.max(0,Math.min(hullMaxHud,g.hull)))+'<span class="hull-off">'+IC.shield.repeat(Math.max(0,hullMaxHud-g.hull))+'</span>');
 }
 /* ---------- texturas procedurais ---------- */
@@ -2807,14 +2875,16 @@ function glowTex(){
   },1,1);
 }
 function sunTex(){
-  /* disco solar definido com borda suave (não é só um borrão) */
+  /* disco solar com cara de sol: núcleo quente definido, borda
+     curta e coroa dourada fina — sem borrão branco estourado */
   return makeTex(256,256,function(c,w,h){
     var gr=c.createRadialGradient(128,128,0,128,128,128);
-    gr.addColorStop(0,'rgba(255,255,255,1)');
-    gr.addColorStop(.34,'rgba(255,250,230,1)');
-    gr.addColorStop(.42,'rgba(255,240,200,.92)');
-    gr.addColorStop(.55,'rgba(255,220,150,.34)');
-    gr.addColorStop(1,'rgba(255,210,130,0)');
+    gr.addColorStop(0,'rgba(255,252,238,1)');
+    gr.addColorStop(.3,'rgba(255,244,196,1)');
+    gr.addColorStop(.38,'rgba(255,226,150,.96)');
+    gr.addColorStop(.45,'rgba(255,200,105,.42)');
+    gr.addColorStop(.62,'rgba(255,176,84,.13)');
+    gr.addColorStop(1,'rgba(255,166,77,0)');
     c.fillStyle=gr;c.fillRect(0,0,w,h);
   },1,1);
 }
@@ -4208,20 +4278,20 @@ function initThree(){
      cloudBolt:new THREE.Color(0xc9d8f2),exposure:1,bloomBase:.2,roadScale:1,
      facadeMats:[],lampHalos:[],lampPoolMats:[],lampStreakMats:[],
      neonMats:[],neonReflMats:[],neonDecor:[],lampDecor:[],buildingDecor:[],spots:[],daylight:0,dayEff:0,sunset:0,hemiBase:1.28,lampFactor:1,nightGlow:0,
-     dayFog:new THREE.Color(0x7e97ad),dayBg:new THREE.Color(0x5f7f9e),
-     rainFog:new THREE.Color(0x54687c),rainBg:new THREE.Color(0x46586a),
+     dayFog:new THREE.Color(0x8fb4c9),dayBg:new THREE.Color(0x6fa8c8),
+     rainFog:new THREE.Color(0x5d7d99),rainBg:new THREE.Color(0x4e6f8f),
      sunsetFog:new THREE.Color(0xd99a63),sunsetBg:new THREE.Color(0xe39a5f),
      hemiNightSky:new THREE.Color(0x7183b0),hemiDaySky:new THREE.Color(0x9fb8cc),
      hemiNightGround:new THREE.Color(0x3a434f),hemiDayGround:new THREE.Color(0x4c554e),
      sunsetSky:new THREE.Color(0xf2b183),moonCol:new THREE.Color(0xa8c0ff),
      sunsetCol:new THREE.Color(0xff9448),sunCol:new THREE.Color(0xfff3da),
      sunWarm:new THREE.Color(0xffdf9e),
-     cloudDay:new THREE.Color(0xaebfd0),mistDay:new THREE.Color(0x8aa2b5),
-     skyTopNight:new THREE.Color(0x0a1226),skyTopDay:new THREE.Color(0x2e6cb0),
-     skyTopRain:new THREE.Color(0x3a546e),skyHorRain:new THREE.Color(0x6d8598),
+     cloudDay:new THREE.Color(0xdfeaf4),mistDay:new THREE.Color(0x8aa2b5),
+     skyTopNight:new THREE.Color(0x0a1226),skyTopDay:new THREE.Color(0x1f6fc4),
+     skyTopRain:new THREE.Color(0x33597e),skyHorRain:new THREE.Color(0x7fa3bd),
      skyTopSunset:new THREE.Color(0x3a4470),skyHorNight:new THREE.Color(0x24314e),
-     skyHorDay:new THREE.Color(0x9dbfd9),skyHorSunset:new THREE.Color(0xf0a35e),
-     waterNight:new THREE.Color(0x14405a),waterDay:new THREE.Color(0x3f84ad),
+     skyHorDay:new THREE.Color(0xc4e6f4),skyHorSunset:new THREE.Color(0xf0a35e),
+     waterNight:new THREE.Color(0x17456b),waterDay:new THREE.Color(0x1f7fb8),
      camX:0,camLookX:0,camDist:7.6,camH:2.58,camRoll:0,kickSm:0,fov:64,engine:null};
   /* luzes */
   R.hemi=new THREE.HemisphereLight(0x7183b0,0x3a434f,1.28);
@@ -4267,9 +4337,9 @@ function initThree(){
   /* sol do ciclo dia/noite: halo contido + disco visível,
      posição/cor por fase (nasce, cruza o céu e se põe) */
   R.sunSpr=new THREE.Sprite(new THREE.SpriteMaterial({map:R.glow,color:0xfff3da,transparent:true,opacity:0,fog:false,depthWrite:false}));
-  R.sunSpr.scale.set(52,52,1);scene.add(R.sunSpr);
+  R.sunSpr.scale.set(50,50,1);scene.add(R.sunSpr);
   R.sunCore=new THREE.Sprite(new THREE.SpriteMaterial({map:sunTex(),color:0xffffff,transparent:true,opacity:0,fog:false,depthWrite:false}));
-  R.sunCore.scale.set(24,24,1);scene.add(R.sunCore);
+  R.sunCore.scale.set(27,27,1);scene.add(R.sunCore);
   buildClouds(scene);
   /* chão urbano contínuo por baixo de tudo (quarteirões dos dois
      lados até a skyline; a pista curva por cima, sem vazio preto).
@@ -4587,13 +4657,13 @@ function recifePalettes(){
   function cols(a){return a.map(function(c){return new THREE.Color(c);});}
   RECIFE_PAL=[
     cols([0xe8e2d4,0x9fc6c9,0xd9c8a8,0xb8d4de,0xe6d7c3,0xa8c8b8]), /* Boa Viagem clara */
-    cols([0xa08b74,0x8b7a66,0xb0967c,0x7d7264,0x9a8a72,0x86755e]), /* Guararapes sépia */
-    cols([0x8b9bb4]),cols([0x8b9bb4,0xa394ac,0x7fa0aa,0xb0967c,0x9a8ab0,0x8498b2]),
+    cols([0xd8c39e,0xc7ad86,0xe2d0ae,0xbfae94,0xdcc7a4,0xcbb693]), /* Guararapes: pedra clara */
+    cols([0x8b9bb4]),cols([0xb9c4d8,0xd8b8c8,0xa8ccd4,0xe0c8a0,0xc4b4dc,0xaec6dc]), /* Conde comercial clara */
     cols([0x8b9bb4]),
     cols([0xf2c14e,0xe4572e,0x2a9d8f,0x4361ee,0xef476f,0xf4ead5,0x06d6a0,0xff8fa3]), /* Marco Zero */
     cols([0xef476f,0xf2c14e,0x06d6a0,0xff8c42,0x4cc9f0,0xf4ead5,0xe4572e,0x9b5de5]), /* Rua da Moeda */
     cols([0x8b9bb4])];
-  RECIFE_TINT=[0xffffff,0xe8dcc8,0xffffff,0xffffff,0xffffff,0xffe9c9,0xffe2b8,0xffffff]
+  RECIFE_TINT=[0xffffff,0xfff0d4,0xffffff,0xf4f7ff,0xffffff,0xffe9c9,0xffe2b8,0xffffff]
     .map(function(c){return new THREE.Color(c);});
 }
 function layoutScenery(){
@@ -4628,9 +4698,11 @@ function layoutScenery(){
       var pal=RECIFE_PAL[seg];
       var bodyCol=pal[(i+seg)%pal.length];
       C.bodies.setColorAt(i,bodyCol);
-      if(seg===5||seg===6){
+      if(seg===5||seg===6||seg===1||seg===3){
         if(!b._bright)b._bright={};
-        if(!b._bright[seg])b._bright[seg]=bodyCol.clone().multiplyScalar(2.1);
+        if(!b._bright[seg])b._bright[seg]=(seg===1||seg===3)
+          ?RECIFE_TINT[seg].clone().multiplyScalar(2.05)
+          :bodyCol.clone().multiplyScalar(2.1);
         C.facades.setColorAt(i,b._bright[seg]);
         C.ends.setColorAt(i*2,b._bright[seg]);
         C.ends.setColorAt(i*2+1,b._bright[seg]);
@@ -4659,7 +4731,12 @@ function layoutScenery(){
           setInstLocal(C.windowAcs,i*3+w1,pt.x,pt.y,pt.z,yaw,-sd*5.78,wa.y*(dd.buildH||1),wa.z,0,0,0,1,1,1);
         else hideInst(C.windowAcs,i*3+w1);
       }
-      setInstLocal(C.awnings,i,pt.x,pt.y,pt.z,yaw,-sd*6.15,3.35,0,0,0,sd*.42,1.5,.07,b.wid*.8);
+      if(seg===1) /* marquise corrida sobre a calçada da Guararapes */
+        setInstLocal(C.awnings,i,pt.x,pt.y,pt.z,yaw,-sd*6.55,3.62,0,0,0,sd*.16,2.7,.09,b.wid*.96);
+      else if(seg===3)
+        setInstLocal(C.awnings,i,pt.x,pt.y,pt.z,yaw,-sd*6.3,3.45,0,0,0,sd*.3,2.1,.08,b.wid*.88);
+      else
+        setInstLocal(C.awnings,i,pt.x,pt.y,pt.z,yaw,-sd*6.15,3.35,0,0,0,sd*.42,1.5,.07,b.wid*.8);
       setInstLocal(C.neonStrips,i,pt.x,pt.y,pt.z,yaw,-sd*5.62,3.15,0,0,0,0,.07,.13,b.wid*.78);
       setInstLocal(C.shopGlows,i,pt.x,pt.y,pt.z,yaw,-sd*5.68,1.55,0,0,sd>0?-Math.PI/2:Math.PI/2,0,b.wid*.82,3.1,1);
       setInstLocal(C.shopRefls,i,pt.x,pt.y,pt.z,yaw,-sd*8.7,.045,0,-Math.PI/2,0,0,8.5,b.wid*.72,1);
@@ -4681,10 +4758,12 @@ function layoutScenery(){
     sk.items.forEach(function(it,i){
       var ahead=-it.z;
       var seg=segIdxAt(g.dist+ahead);
-      var lat=it.side*it.lat*(inBridgeSeg(g.dist+ahead,0)?1.3:1);
+      var lat=it.side*it.lat*(inBridgeSeg(g.dist+ahead,0)?1.95:
+        ((seg===1||seg===3)?.64:1));
       var pt=roadPoint(ahead,lat);
       var show=!(seg===0&&it.side>0); /* mar aberto em Boa Viagem */
-      var hh=it.h*((seg===5||seg===6)?.5:1);
+      var hh=it.h*((seg===5||seg===6)?.5:((seg===1||seg===3)?1.32:
+        (inBridgeSeg(g.dist+ahead,0)?.6:1)));
       if(show)setInstLocal(sk.mesh,i,pt.x,pt.y,pt.z,pt.yaw,0,hh/2-1.5,0,0,0,0,it.w,hh,it.d);
       else hideInst(sk.mesh,i);
     });
@@ -4712,6 +4791,43 @@ function layoutScenery(){
       setInstLocal(L.aoDiscs,i,pt.x,pt.y,pt.z,yaw,0,.1,0,-Math.PI/2,0,0,1.5,1.5,1);
     });
     L.meshes.forEach(function(m){m.instanceMatrix.needsUpdate=true;});
+  }
+  /* pilares + barquinhos só onde é ponte de verdade */
+  if(R.bridgePillars){
+    var pi2=0;
+    for(var s2=Math.floor((g.dist-30)/36)*36;s2<g.dist+300&&pi2<28;s2+=36){
+      if(!isBridgeSeg(segIdxAt(s2)))continue;
+      [-1,1].forEach(function(sd){
+        if(pi2>=28)return;
+        var ppt=roadPoint(s2-g.dist,sd*9.6);
+        setInstLocal(R.bridgePillars,pi2++,ppt.x,ppt.y,ppt.z,ppt.yaw,
+          0,0,0,0,0,0,1,1,1);
+      });
+    }
+    for(var ph=pi2;ph<28;ph++)hideInst(R.bridgePillars,ph);
+    R.bridgePillars.instanceMatrix.needsUpdate=true;
+  }
+  if(R.boats){
+    var boi=0;
+    for(var bs=Math.floor((g.dist-60)/150)*150;bs<g.dist+320&&boi<10;bs+=150){
+      var bslot=Math.round(bs/150);
+      if(!isBridgeSeg(segIdxAt(bs+40)))continue;
+      var blat=((bslot%2===0)?1:-1)*(27+(Math.abs(bslot)%3)*9);
+      var bpt=roadPoint(bs+40-g.dist,blat);
+      var bob=reducedMotion?0:Math.sin(g.time*1.15+bslot*2.1)*.14;
+      var byaw=bpt.yaw+Math.PI/2+(bslot%2?0.16:-0.16);
+      setInstLocal(R.boats.hulls,boi,bpt.x,bpt.y+bob,bpt.z,byaw,0,0,0,0,0,0,1,1,1);
+      setInstLocal(R.boats.cabins,boi,bpt.x,bpt.y+bob,bpt.z,byaw,0,0,0,0,0,0,1,1,1);
+      setInstLocal(R.boats.masts,boi,bpt.x,bpt.y+bob,bpt.z,byaw,0,0,0,0,0,0,1,1,1);
+      boi++;
+    }
+    for(var bh=boi;bh<10;bh++){
+      hideInst(R.boats.hulls,bh);hideInst(R.boats.cabins,bh);
+      hideInst(R.boats.masts,bh);
+    }
+    R.boats.hulls.instanceMatrix.needsUpdate=true;
+    R.boats.cabins.instanceMatrix.needsUpdate=true;
+    R.boats.masts.instanceMatrix.needsUpdate=true;
   }
 }
 /* ---------- props próximos da pista (referência de velocidade) ----------
@@ -4843,9 +4959,9 @@ function updateRoadside(){
   for(i=0;i<40;i++){ /* árvores a cada 15 m alternando */
     side=i%2?1:-1;
     z=-286+((i*15+7+g.dist)%rs.span);ahead=-z;
-    pt=roadPoint(ahead,side*11.6*scale);
-    var ts=.85+((i*29)%10)/22;
     var segT=segIdxAt(g.dist+ahead);
+    pt=roadPoint(ahead,side*((segT===1||segT===3)?9.65:11.6)*scale);
+    var ts=.85+((i*29)%10)/22;
     show=(q>0||i%2===0)&&!inBridgeSeg(g.dist+ahead,4)&&
       segT!==6&&!(segT===0&&side>0)?ts:0.0001;
     placeInst(rs.trunks,i,pt.x,pt.y,pt.z,pt.yaw+i,show);
@@ -4882,12 +4998,12 @@ function updateRoadside(){
   for(i=0;i<24;i++){ /* caixas e tambores: vida na calçada/obra */
     side=i%2?1:-1;
     z=-286+((i*25+13+g.dist)%rs.span);ahead=-z;
-    pt=roadPoint(ahead,side*10.9*scale);
     var segC=segIdxAt(g.dist+ahead);
+    pt=roadPoint(ahead,side*(segC===3?9.75:10.9)*scale);
     show=((segC===3||segC===6||segC===7)||i%3===0)&&
       !inBridgeSeg(g.dist+ahead,4)&&(q>0||i%2===0)?1:0.0001;
     placeInst(rs.crates,i,pt.x,pt.y+.09,pt.z,pt.yaw+i*.7,show);
-    var pt2=roadPoint(ahead+1.1,side*10.35*scale);
+    var pt2=roadPoint(ahead+1.1,side*(segC===3?9.2:10.35)*scale);
     placeInst(rs.barrels,i,pt2.x,pt2.y+.09,pt2.z,pt2.yaw,show);
     placeAoDisc(120+i,pt.x,pt.y+.1,pt.z,pt.yaw,show<.01?0.0001:1.6,show<.01?0.0001:1.6);
   }
@@ -4965,14 +5081,88 @@ function updateTunnel(){
   }
   T.meshes.forEach(function(m){m.visible=any;m.instanceMatrix.needsUpdate=true;});
 }
-/* ponte: água dos dois lados com brilho da cidade */
+/* água do Capibaribe: ondas curtas e brilho quebrado, tileável */
+function waterTex(){
+  return makeTex(256,256,function(c,w,h){
+    c.fillStyle='#ffffff';c.fillRect(0,0,w,h);
+    for(var i=0;i<340;i++){
+      var y=Math.random()*h,x=Math.random()*w,len=rand(9,44);
+      c.strokeStyle='rgba(10,40,70,'+rand(.1,.34).toFixed(2)+')';
+      c.lineWidth=rand(1,2.6);c.beginPath();
+      c.moveTo(x,y);c.quadraticCurveTo(x+len/2,y+rand(-2.4,2.4),x+len,y);
+      c.stroke();
+      if(x+len>w){c.beginPath();c.moveTo(x-w,y);
+        c.quadraticCurveTo(x-w+len/2,y,x-w+len,y);c.stroke();}
+    }
+    for(var j=0;j<190;j++){
+      var y2=Math.random()*h,x2=Math.random()*w,l2=rand(4,17);
+      c.strokeStyle='rgba(255,255,255,'+rand(.28,.72).toFixed(2)+')';
+      c.lineWidth=rand(.8,1.8);c.beginPath();c.moveTo(x2,y2);
+      c.lineTo(x2+l2,y2+rand(-1.2,1.2));c.stroke();
+    }
+  },30,30);
+}
+/* ponte: rio dos dois lados — água dobrando com a pista,
+   mureta da margem, pilares no rio e barquinhos do Capibaribe */
 function buildBridge(scene){
-  var mat=new THREE.MeshBasicMaterial({map:R.streak,color:0x14405a,transparent:true,opacity:0});
-  mat.map=mat.map.clone();mat.map.needsUpdate=true;mat.map.repeat.set(26,26);
-  var water=new THREE.Mesh(new THREE.PlaneGeometry(360,400),mat);
-  water.rotation.x=-Math.PI/2;water.position.set(0,-2.7,-150);
+  var mat=new THREE.MeshBasicMaterial({map:waterTex(),color:0x1a4a6e,
+    transparent:true,opacity:0});
+  var waterGeo=new THREE.PlaneGeometry(420,380,22,90);
+  waterGeo.rotateX(-Math.PI/2);
+  var water=new THREE.Mesh(waterGeo,mat);
+  water.position.set(0,-1.25,-140);
   water.visible=false;scene.add(water);R.noReflect.push(water);
+  bendable(waterGeo,-140,false,'ground');
   R.water=water;R.waterMat=mat;
+  /* brilho do céu/cidade por cima da água (camada aditiva fina) */
+  var shineMat=new THREE.MeshBasicMaterial({map:R.streak,color:0x9fd4ee,
+    transparent:true,opacity:0,blending:THREE.AdditiveBlending,
+    depthWrite:false});
+  shineMat.map=shineMat.map.clone();shineMat.map.needsUpdate=true;
+  shineMat.map.repeat.set(16,16);
+  var shineGeo=new THREE.PlaneGeometry(420,380,22,90);
+  shineGeo.rotateX(-Math.PI/2);
+  var shine=new THREE.Mesh(shineGeo,shineMat);
+  shine.position.set(0,-1.18,-140);shine.visible=false;shine.renderOrder=2;
+  scene.add(shine);R.noReflect.push(shine);
+  bendable(shineGeo,-140,false,'ground');
+  R.waterShine=shine;R.waterShineMat=shineMat;
+  /* mureta da margem: fecha a beira do rio dos dois lados */
+  R.bankMats=[];
+  [-1,1].forEach(function(sd){
+    var bankGeo=new THREE.BoxGeometry(3,2.6,380,1,1,90);
+    bankGeo.translate(sd*20.5,-1.9,0);
+    var bankMat=new THREE.MeshStandardMaterial({color:0x8d99a6,
+      roughness:.9,transparent:true,opacity:0,envMapIntensity:.4});
+    var bank=new THREE.Mesh(bankGeo,bankMat);
+    bank.position.set(0,0,-140);bank.visible=false;scene.add(bank);
+    bendable(bankGeo,-140,false,'ground');
+    R.bankMats.push(bankMat);(R.banks=R.banks||[]).push(bank);
+  });
+  /* pilares da ponte dentro do rio */
+  var pillarGeo=new THREE.CylinderGeometry(1.05,1.3,4.4,14);
+  pillarGeo.translate(0,-2.15,0); /* topo rente ao tabuleiro */
+  R.bridgePillars=makeInstanced(scene,pillarGeo,
+    new THREE.MeshStandardMaterial({color:0x9aa5b1,roughness:.88,
+      envMapIntensity:.4}),28,{});
+  /* barquinhos: casco + cabine + mastro, cores do rio */
+  var hullGeo=new THREE.BoxGeometry(2.1,1,6.4);hullGeo.translate(0,-1.75,0);
+  var cabinGeo=new THREE.BoxGeometry(1.5,1.05,2.2);cabinGeo.translate(0,-.75,-.7);
+  var mastGeo=new THREE.CylinderGeometry(.05,.07,3.6,7);mastGeo.translate(0,.9,1.3);
+  R.boats={
+    hulls:makeInstanced(scene,hullGeo,
+      new THREE.MeshStandardMaterial({color:0xffffff,roughness:.62,
+        envMapIntensity:.5}),10,{}),
+    cabins:makeInstanced(scene,cabinGeo,
+      new THREE.MeshStandardMaterial({color:0xf4ead5,roughness:.75}),10,{}),
+    masts:makeInstanced(scene,mastGeo,
+      new THREE.MeshStandardMaterial({color:0x6b4a2f,roughness:.85}),10,{})
+  };
+  var boatCols=[0xe4572e,0x2a9d8f,0xf2c14e,0x4361ee,0xef476f,
+    0x06d6a0,0xff8c42,0x4cc9f0,0xe4572e,0x2a9d8f];
+  for(var bi2=0;bi2<10;bi2++)
+    R.boats.hulls.setColorAt(bi2,new THREE.Color(boatCols[bi2]));
+  if(R.boats.hulls.instanceColor)R.boats.hulls.instanceColor.needsUpdate=true;
   /* Boa Viagem: areia + mar do lado direito, dobrando com a pista */
   var sandGeo=new THREE.PlaneGeometry(24,340,4,90);sandGeo.rotateX(-Math.PI/2);
   sandGeo.translate(26,0,0);
@@ -4983,10 +5173,8 @@ function buildBridge(scene){
   bendable(sandGeo,-130,false,'ground');
   var seaGeo=new THREE.PlaneGeometry(190,340,8,90);seaGeo.rotateX(-Math.PI/2);
   seaGeo.translate(128,0,0);
-  var seaMat=new THREE.MeshBasicMaterial({map:R.streak,color:0x14607e,
+  var seaMat=new THREE.MeshBasicMaterial({map:waterTex(),color:0x1e7fa8,
     transparent:true,opacity:0});
-  seaMat.map=seaMat.map.clone();seaMat.map.needsUpdate=true;
-  seaMat.map.repeat.set(30,30);
   var sea=new THREE.Mesh(seaGeo,seaMat);
   sea.position.set(0,-.04,-130);sea.visible=false;scene.add(sea);
   R.noReflect.push(sea);bendable(seaGeo,-130,false,'ground');
@@ -5039,9 +5227,9 @@ function buildRecife(scene){
   var F={};
   /* coqueiros: tronco inclinado + copa achatada */
   var palmTrunk=new THREE.CylinderGeometry(.11,.17,5.6,7);palmTrunk.translate(0,2.8,0);
-  var palmCrown=new THREE.IcosahedronGeometry(2.35,1);palmCrown.scale(1,.26,1);palmCrown.translate(0,5.85,0);
+  var palmCrown=new THREE.IcosahedronGeometry(1.95,1);palmCrown.scale(1.18,.62,1.18);palmCrown.translate(0,5.95,0);
   F.palmTrunks=makeInstanced(scene,palmTrunk,std(0x7a5c3e,.95),56,{shadow:true});
-  F.palmCrowns=makeInstanced(scene,palmCrown,std(0x2e7d46,.9),56,{shadow:true});
+  F.palmCrowns=makeInstanced(scene,palmCrown,std(0x35965a,.9),56,{shadow:true});
   /* torres históricas com cúpula (Marco Zero / Rua da Moeda) */
   var towerGeo=new THREE.BoxGeometry(3.4,8.5,3.4);towerGeo.translate(0,4.25,0);
   var domeGeo=new THREE.SphereGeometry(2.15,18,12,0,Math.PI*2,0,Math.PI/2);
@@ -5243,28 +5431,28 @@ function updateRecife(){
         put(F.tables,tableI,17.4,.05);put(F.tableLegs,tableI,17.4,.05);
         put(F.umbrellas,tableI,17.4,.05);put(F.umbPoles,tableI,17.4,.05);tableI++;}
     }else if(seg===1){ /* Guararapes: palmeiras dos dois lados */
-      if(palmI<56){put(F.palmTrunks,palmI,side*11.7,.09,0,slot,side*.04);
-        put(F.palmCrowns,palmI,side*11.7,.09,0,slot,side*.04);palmI++;}
-      if(palmI<56){put(F.palmTrunks,palmI,-side*11.7,.09,0,slot+3,-side*.04);
-        put(F.palmCrowns,palmI,-side*11.7,.09,0,slot+3,-side*.04);palmI++;}
+      if(palmI<56){put(F.palmTrunks,palmI,side*9.55,.09,0,slot,side*.04);
+        put(F.palmCrowns,palmI,side*9.55,.09,0,slot,side*.04);palmI++;}
+      if(palmI<56){put(F.palmTrunks,palmI,-side*9.55,.09,0,slot+3,-side*.04);
+        put(F.palmCrowns,palmI,-side*9.55,.09,0,slot+3,-side*.04);palmI++;}
     }else if(seg===2){ /* Ponte do Galo: bandeiras coloridas */
       [-1,1].forEach(function(sd){
         if(flagI<56){put(F.flags,flagI,sd*8.15,0);put(F.flagPoles,flagI,sd*8.95,0);flagI++;}
       });
     }else if(seg===3){ /* Conde: ponto de ônibus */
       if(slot%4===1&&busI<24){
-        put(F.busRoofs,busI,side*10.7,.09);put(F.busBenches,busI,side*10.9,.09);
-        put(F.busPosts,busI*2,side*10.7,.09,0,0,0,1,1,1);
+        put(F.busRoofs,busI,side*9.85,.09);put(F.busBenches,busI,side*10.05,.09);
+        put(F.busPosts,busI*2,side*9.85,.09,0,0,0,1,1,1);
         /* segundo poste deslocado ao longo da rua */
-        var pt2=roadPoint(ahead+2.3,side*10.7);
+        var pt2=roadPoint(ahead+2.3,side*9.85);
         setInstLocal(F.busPosts,busI*2+1,pt2.x,pt2.y+.09,pt2.z,pt2.yaw,0,0,0,0,0,0,1,1,1);
-        var pt3=roadPoint(ahead-2.3,side*10.7);
+        var pt3=roadPoint(ahead-2.3,side*9.85);
         setInstLocal(F.busPosts,busI*2,pt3.x,pt3.y+.09,pt3.z,pt3.yaw,0,0,0,0,0,0,1,1,1);
         busI++;
       }
       if(slot%3===0&&tableI<56){ /* banca/mesa de calçada */
-        put(F.tables,tableI,side*10.4,.09);put(F.tableLegs,tableI,side*10.4,.09);
-        put(F.umbrellas,tableI,side*10.4,.09);put(F.umbPoles,tableI,side*10.4,.09);tableI++;}
+        put(F.tables,tableI,side*9.6,.09);put(F.tableLegs,tableI,side*9.6,.09);
+        put(F.umbrellas,tableI,side*9.6,.09);put(F.umbPoles,tableI,side*9.6,.09);tableI++;}
     }else if(seg===4){ /* Maurício de Nassau: arcos sobre a pista */
       if(slot%2===0&&archI<24){put(F.arches,archI,0,.1);archI++;}
     }else if(seg===5||seg===6){ /* Antigo: torres com cúpula + luzinhas */
@@ -6237,7 +6425,7 @@ function buildRain(scene){
     uniforms:{uMap:{value:rainStreakTex()},
       uColor:{value:new THREE.Color(0xb9cdea)},
       uTime:{value:0},uTravel:{value:0},uFall:{value:0},uPx:{value:0},
-      uPixelRatio:{value:1},uSpeed:{value:0},uAlpha:{value:1}},
+      uPixelRatio:{value:1},uSpeed:{value:0},uAlpha:{value:1},uDay:{value:0}},
     vertexShader:[
       'attribute vec4 aSeed;',
       'uniform float uTime;uniform float uTravel;uniform float uFall;uniform float uPx;uniform float uPixelRatio;uniform float uSpeed;',
@@ -6248,10 +6436,10 @@ function buildRain(scene){
       'float x=uPx+aSeed.x+sin(uTime*0.7+aSeed.z)*0.6;',
       'vec4 mv=modelViewMatrix*vec4(x,y,z,1.0);',
       'vFade=(smoothstep(0.0,2.5,y)*0.85+0.15)*smoothstep(3.5,11.0,-mv.z);',
-      'gl_PointSize=min((10.0+15.0*aSeed.w)*(1.0+uSpeed*.8)*uPixelRatio*7.0/max(-mv.z,1.0),42.0*uPixelRatio);',
+      'gl_PointSize=min((8.0+11.0*aSeed.w)*(1.0+uSpeed*.8)*uPixelRatio*7.0/max(-mv.z,1.0),34.0*uPixelRatio);',
       'gl_Position=projectionMatrix*mv;}'].join('\n'),
     fragmentShader:[
-      'uniform sampler2D uMap;uniform vec3 uColor;uniform float uSpeed;uniform float uAlpha;varying float vFade;',
+      'uniform sampler2D uMap;uniform vec3 uColor;uniform float uSpeed;uniform float uAlpha;uniform float uDay;varying float vFade;',
       'void main(){',
       'vec2 pc=gl_PointCoord-0.5;',
       'float ang=uSpeed*0.62;',
@@ -6259,8 +6447,9 @@ function buildRain(scene){
       'vec2 rp=mat2(ca,-sa,sa,ca)*pc;',
       'rp.y*=1.0/(1.0+uSpeed*0.9);',
       'vec4 tex=texture2D(uMap,rp+0.5);',
-      'gl_FragColor=vec4(uColor,tex.a*(0.44+uSpeed*0.16)*vFade*uAlpha);}'].join('\n'),
-    transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
+      'vec3 col=mix(uColor,vec3(0.36,0.48,0.62),uDay*0.82);',
+      'gl_FragColor=vec4(col,tex.a*(0.34+uDay*0.2+uSpeed*0.12)*vFade*uAlpha);}'].join('\n'),
+    transparent:true,blending:THREE.NormalBlending,depthWrite:false});
   R.rain=new THREE.Points(geo,mat);
   R.rain.frustumCulled=false;R.rain.renderOrder=6;
   R.rainGeo=geo;R.rainMat=mat;
@@ -7331,7 +7520,7 @@ function resetRivals(){
   var scaleT=roadScaleTarget(g.dp||districtInfo(0));
   R.rivals.forEach(function(r){
     r.lane=r.def.lane;r.laneFrom=r.lane;r.laneTo=r.lane;
-    r.z=r.def.z;r.dist=-r.def.z;r.speed=0;
+    r.z=r.def.z;r.dist=(g?g.dist:0)-r.def.z;r.speed=g&&g.mission?70:0;
     r.signalT=0;r.changeT=-1;r.indSide=0;r.nextChange=rand(3,8);
     r.nitroT=0;r.nitroCd=rand(5,11);r.spinT=0;r.hitCd=0;
     r.pushT=0;r.brakeHoldT=0;r.wobbleT=0;r.wobbleAmp=0;
@@ -7697,6 +7886,7 @@ function updateRivals(dt,dp){
       r.aheadState=false;
       if(g.speed>25&&g.time>3&&state==='playing'){
         g.overtakes=(g.overtakes||0)+1;
+        if(g.mission)g.mPass=(g.mPass||0)+1;
         g.score+=250;earnRun(15);sfx('near');buzz(18);
         toast('ULTRAPASSOU '+r.def.short.toUpperCase()+'!',
           (g.mode==='treino'?'agora ':'+15 moedas · agora ')+rivalRank()+'º de 6','#34d399');
@@ -7889,6 +8079,7 @@ function endEvent(success,title,sub,reward){
   saveProgress(true);syncHud();
 }
 function updateEvents(dt,dp){
+  if(g.mission){hideEventProps();return;}
   if(!g.event){
     hideEventProps();
     if(g.dist>170&&g.speed>20){
@@ -8029,7 +8220,29 @@ function eventHud(){
 /* gancho de verificação (sem interface): força evento e lê o estado */
 window.__dePinote={
   forceEvent:function(type){return startEvent(type);},
+  setWeather:function(name){
+    if(!g||!WEATHERS[name])return false;
+    g.weather=Object.assign(weatherState(name),
+      {fromName:name,targetName:name,timer:600});
+    g.weatherToastT=0;applyDayCycle();return name;
+  },
+  setDayPhase:function(ph){
+    if(!g)return false;
+    /* desloca só o relógio do céu, sem mexer no tempo da fase */
+    g.dayOffset=((ph-.30)%1+1)%1*240-g.time;applyDayCycle();
+    return Math.round((R.dayEff||0)*100)/100;
+  },
   setMode:function(m){setGameMode(m);return GAME_MODE;},
+  openCareer:function(){openCareer();return state;},
+  startMission:function(i){startMission(i);return i;},
+  mission:function(){
+    if(!g||!g.mission)return null;
+    return{idx:g.missionIdx,title:g.mission.title,type:g.mission.type,
+      prog:missionProg(),target:g.mission.target,
+      travelled:Math.round(g.dist-g.mStart),time:Math.round(g.time*10)/10,
+      unlocked:PROGRESS.career.unlocked,
+      stars:missionStars(g.missionIdx)};
+  },
   nextDistrict:function(){
     if(!g)return false;
     var offs=[60,80,55,80,60,80,80,10];
@@ -8051,7 +8264,9 @@ window.__dePinote={
   },
   gotoDistrict:function(i,off){
     if(!g)return false;
-    g.dist=i*DISTRICT_LEN+(off===undefined?120:off);
+    var nd=i*DISTRICT_LEN+(off===undefined?120:off);
+    if(g.mission)g.mStart+=nd-g.dist; /* atalho não quebra a fase */
+    g.dist=nd;
     g.districtIdx=segIdxAt(g.dist);g.dp=districtInfo(g.dist);
     g.objProg=0;g.objDone=false;g.px=0;g.vx=0;
     if(R&&R.rivals)R.rivals.forEach(function(r,k){
@@ -8117,7 +8332,7 @@ function applyDayCycle(){
   if(!R||!g)return;
   var dp=g.dp||districtInfo(g.dist);
   var wth=g.weather||weatherState('cloudy');
-  var phase=(.30+g.time/240)%1;
+  var phase=(.30+(g.time+(g.dayOffset||0))/240)%1;
   var elev=Math.sin(phase*Math.PI*2);
   var daylight=clamp(elev*1.7+.28,0,1);
   var sunset=clamp(1-Math.abs(elev)*3.4,0,1)*clamp((elev+.18)/.18,0,1);
@@ -8148,7 +8363,7 @@ function applyDayCycle(){
     .lerp(dp.accent,nightGlow*.08);
   /* nublado/neblina levantam o ambiente (sem chão preto);
      temporal baixa o sol, mas postes/neon compensam */
-  R.hemiBase=dp.hemi*(1+.32*deff)*(1-.3*overcast)*lerp(1,wth.light,.72)
+  R.hemiBase=dp.hemi*(1+.2*deff)*(1-.18*overcast)*lerp(1,wth.light,.72)
     +nightGlow*.1+wth.mist*.04;
   if(R.skyMat){
     R.skyMat.uniforms.uTop.value.copy(R.skyTopNight)
@@ -8172,20 +8387,20 @@ function applyDayCycle(){
   R.moon.color.copy(R.moonCol)
     .lerp(R.sunsetCol,sunW*(1-clamp(elev*2.4,0,1)))
     .lerp(R.sunCol,sunW*clamp(elev*2.4,0,1));
-  var sunInt=(.5+2.5*Math.pow(clamp(elev,0,1),.6)+sunset*.55)*(1-dp.tunnel*.88);
+  var sunInt=(.45+2.0*Math.pow(clamp(elev,0,1),.6)+sunset*.5)*(1-dp.tunnel*.88);
   /* nuvem de chuva tapa o sol: direcional cai com wth.sun em vez
      de somar sol pleno + ambiente sobre asfalto claro */
   R.moon.intensity=lerp(.72*(1-dp.tunnel*.45),
     sunInt*wth.light*(.16+.84*wth.sun),sunW);
   if(R.sunSpr){
-    var sx=az*80,sy=elev*55+95;
+    var sx=az*95,sy=elev*42+56; /* sol dentro do quadro, não no teto */
     R.sunSpr.position.set(sx,sy,-320);R.sunCore.position.set(sx,sy,-320);
     var so=clamp((elev+.07)/.14,0,1)*(1-dp.tunnel*.85)*wth.sun;
-    R.sunSpr.material.opacity=.42*so;R.sunCore.material.opacity=.97*so;
+    R.sunSpr.material.opacity=.34*so;R.sunCore.material.opacity=.95*so;
     R.sunSpr.material.color.copy(R.sunsetCol).lerp(R.sunCol,clamp(elev*2.2,0,1));
     R.sunCore.material.color.copy(R.sunsetCol).lerp(R.sunWarm,clamp(elev*2.2,0,1));
-    var ss=52+sunset*34;R.sunSpr.scale.set(ss,ss,1);
-    var cs=28+sunset*14;R.sunCore.scale.set(cs,cs,1);
+    var ss=50+sunset*34;R.sunSpr.scale.set(ss,ss,1);
+    var cs=27+sunset*13;R.sunCore.scale.set(cs,cs,1);
   }
   if(R.moonSpr){
     R.moonSpr.position.set(-az*190,Math.max(-elev,0)*130+42,-330);
@@ -8257,11 +8472,11 @@ function applyDayCycle(){
      mais fria e contrastada, túnel fechado — pista sempre legível */
   if(R.gradeTarget){
     var gt=R.gradeTarget;
-    gt.sat=clamp((dp.gradeSat||1)*(.97+.05*deff+.03*sunset-.05*wth.rain),.9,1.14);
+    gt.sat=clamp((dp.gradeSat||1)*(.97+.05*deff+.03*sunset-.015*wth.rain),.9,1.14);
     gt.con=clamp((dp.gradeCon||1)*(1+.02*nightGlow+.018*wth.mist+.012*dp.tunnel+.012*wth.rain),1,1.1);
     gt.temp=clamp((dp.gradeTemp||0)+sunset*.075-wth.rain*.035-nightGlow*.012,-.09,.13);
     gt.lift=.006+.014*nightGlow+.003*wth.mist;
-    gt.gain=.99+.01*deff-.015*dp.tunnel-.02*overcast;
+    gt.gain=.988+.004*deff-.015*dp.tunnel-.02*overcast;
     gt.vig=.16+.1*nightGlow+.05*dp.tunnel;
     gt.shadow.setHex(0x0a1626).lerp(dp.accent,nightGlow*.22)
       .lerp(R.sunsetCol,sunset*.12);
@@ -8296,7 +8511,7 @@ function applyDayCycle(){
   if(R.roadMat){
     R.roadMat.emissiveIntensity=.3*(1-.45*deff)+nightGlow*.08;
     R.roadMat.emissive.setHex(0x141a24).lerp(dp.accent,nightGlow*.12);
-    R.roadMat.color.setScalar(lerp(1,.5,wth.wet)); /* molhado escurece de verdade */
+    R.roadMat.color.setScalar(lerp(1.06,.66,wth.wet)); /* molhado escurece, sem breu */
     R.roadMat.roughness=lerp(.92,.34,wth.wet);
     R.roadMat.clearcoat=lerp(.08,.45,wth.wet);
     R.roadMat.clearcoatRoughness=lerp(.4,.14,wth.wet);
@@ -8304,14 +8519,14 @@ function applyDayCycle(){
   }
   if(R.sideMats)R.sideMats.forEach(function(m){
     m.emissiveIntensity=.26*(1-.45*deff)+nightGlow*.06;
-    m.color.setScalar(lerp(1,.6,wth.wet));
+    m.color.setScalar(lerp(1.05,.74,wth.wet));
     m.roughness=lerp(.88,.42,wth.wet);
     m.envMapIntensity=.22+.3*wth.wet;
   });
   if(R.groundMat){R.groundMat.emissiveIntensity=.3*(1-.5*deff)+nightGlow*.05;
-    R.groundMat.color.setScalar(lerp(1,.68,wth.wet));}
+    R.groundMat.color.setScalar(lerp(1.05,.8,wth.wet));}
   if('environmentIntensity' in R.scene)
-    R.scene.environmentIntensity=(.46*(.85+.65*deff)+nightGlow*.1+
+    R.scene.environmentIntensity=(.46*(.8+.42*deff)+nightGlow*.1+
       sunset*.3*(1-dp.tunnel))*(1-.38*overcast);
   var cloudDark=lerp(1,.46,wth.rain*.55+wth.cloud*.2);
   R.clouds.forEach(function(cl){
@@ -8329,12 +8544,17 @@ function applyDayCycle(){
   });
 }
 function objLabel(){
+  if(g.mission)return missionLabel();
   var dp=g.dp;
   if(dp.obj==='coins')return g.mode==='treino'?'Treine pegando as moedas ('+Math.min(g.objProg,dp.objN)+'/'+dp.objN+')':'Colete '+dp.objN+' moedas ('+Math.min(g.objProg,dp.objN)+'/'+dp.objN+')';
   if(dp.obj==='near')return 'Passe raspando '+dp.objN+'x ('+Math.min(g.objProg,dp.objN)+'/'+dp.objN+')';
   return 'Faça '+fmt(dp.objN)+' pts de drift ('+fmt(Math.min(g.objProg,dp.objN))+')';
 }
 function addObjective(type,amt){
+  if(g&&g.mission){ /* na carreira o objetivo é o da fase */
+    if(type==='drift')g.mDrift=(g.mDrift||0)+amt;
+    return;
+  }
   if(!g||g.objDone||g.dp.obj!==type)return;
   g.objProg+=amt;
   if(g.objProg>=g.dp.objN){
@@ -8353,6 +8573,193 @@ function earnRun(n){
   if(g)g.runCoins=(g.runCoins||0)+n;
   return n;
 }
+
+/* ============================================================
+   CARREIRA estilo Traffic Rider (v40): 8 distritos = 8 capítulos,
+   5 fases curtas por capítulo (40 no total). Cada fase tem UM
+   objetivo com contador ao vivo, limite de tempo ou distância,
+   recompensa em moedas (repetir paga 25%), 1–3 estrelas
+   (fechou / sem bater / dentro do tempo bom) e libera a próxima.
+   No teste do Erik tudo fica liberado; valendo, é sequencial.
+   ============================================================ */
+var CAREER={current:-1};
+var MISSIONS=(function(){
+  var list=[];
+  for(var c=0;c<8;c++){
+    list.push({chapter:c,type:'pass',target:6+c*2,distLimit:1500,
+      reward:120+c*45,par:52,
+      title:'Ultrapasse '+(6+c*2)+' carros'});
+    list.push({chapter:c,type:'near',target:2+Math.ceil(c/2),distLimit:1700,
+      reward:150+c*45,par:58,
+      title:'Passe raspando '+(2+Math.ceil(c/2))+'x'});
+    list.push({chapter:c,type:'coins',target:5+Math.ceil(c*.8),distLimit:1700,
+      reward:140+c*45,par:58,
+      title:'Colete '+(5+Math.ceil(c*.8))+' moedas na pista'});
+    if(c%2===0)list.push({chapter:c,type:'reach',target:950+c*60,
+      time:37-c,reward:180+c*50,par:31-c,
+      title:'Chegue a '+(950+c*60)+' m em '+(37-c)+'s'});
+    else list.push({chapter:c,type:'speed',target:150+c*10,distLimit:1300,
+      reward:180+c*50,par:40,
+      title:'Atinge '+(150+c*10)+' km/h'});
+    if(c===5||c===6)list.push({chapter:c,type:'drift',target:130+c*35,
+      distLimit:1700,reward:200+c*50,par:60,
+      title:'Faça '+(130+c*35)+' pts de drift'});
+    else list.push({chapter:c,type:'clean',target:700+c*80,noCrash:true,
+      reward:200+c*50,par:34,
+      title:'Ande '+(700+c*80)+' m sem bater'});
+  }
+  /* fase final: o Mago Chefe espera no Janga */
+  list[39]={chapter:7,type:'pass',target:18,distLimit:2300,noCrash:false,
+    reward:1500,par:78,title:'FINAL: ultrapasse 18 carros no Janga'};
+  return list;
+})();
+function missionUnlocked(i){
+  return GARAGE_TEST_UNLOCK||i<PROGRESS.career.unlocked;
+}
+function missionStars(i){return PROGRESS.career.stars[i]||0;}
+function starsHtml(n,big){
+  var out='';
+  for(var i=0;i<3;i++)
+    out+='<span'+(i<n?'':' class="off"')+'>★</span>';
+  return out;
+}
+function missionProg(){
+  if(!g||!g.mission)return 0;
+  var m=g.mission,travelled=Math.max(0,g.dist-g.mStart);
+  if(m.type==='pass')return g.mPass||0;
+  if(m.type==='near')return g.nearMisses||0;
+  if(m.type==='coins')return g.mCoins||0;
+  if(m.type==='drift')return Math.floor(g.mDrift||0);
+  if(m.type==='speed')return Math.floor(g.mTop||0);
+  return Math.floor(travelled); /* reach / clean */
+}
+function missionLabel(){
+  var m=g.mission,prog=Math.min(missionProg(),m.target);
+  var left='';
+  if(m.time)left=' · '+Math.max(0,m.time-g.time).toFixed(0)+'s';
+  else if(m.distLimit)
+    left=' · faltam '+Math.max(0,Math.round(m.distLimit-(g.dist-g.mStart)))+' m';
+  if(m.type==='speed')return m.title+' ('+prog+'/'+m.target+' km/h)'+left;
+  if(m.type==='reach'||m.type==='clean')
+    return m.title+' ('+prog+'/'+m.target+' m)'+left;
+  return m.title+' ('+prog+'/'+m.target+')'+left;
+}
+function openCareer(){
+  var totalStars=0,i;
+  for(i=0;i<40;i++)totalStars+=missionStars(i);
+  var html='<p class="career-sub">40 fases pelo Recife, 5 por distrito. '+
+    'Fecha o objetivo, ganha moeda e libera a próxima. '+
+    '<strong>'+totalStars+'/120 estrelas</strong>'+
+    (GARAGE_TEST_UNLOCK?' · tudo liberado pra teste':'')+'</p>';
+  for(var c=0;c<8;c++){
+    var chStars=0;
+    for(i=c*5;i<c*5+5;i++)chStars+=missionStars(i);
+    html+='<div class="career-chapter"><h4>Capítulo '+(c+1)+' · '+
+      DISTRICTS[c].name+'<span>'+chStars+'/15 estrelas</span></h4>'+
+      '<div class="mission-list">';
+    for(i=c*5;i<c*5+5;i++){
+      var m=MISSIONS[i],un=missionUnlocked(i),st=missionStars(i);
+      var limit=m.time?('tempo '+m.time+'s'):
+        (m.distLimit?('até '+m.distLimit+' m'):'sem bater');
+      html+='<button type="button" class="mission-btn'+(st?' done':'')+
+        '" data-mission="'+i+'"'+(un?'':' disabled')+'>'+
+        '<span class="m-num">'+(un?(i+1):'×')+'</span>'+
+        '<span class="m-txt"><b>'+m.title+'</b><small>'+
+        (un?limit+' · recompensa '+(st?Math.round(m.reward*.25):m.reward)+
+          ' moedas':'fecha a fase '+i+' pra liberar')+'</small></span>'+
+        '<span class="m-stars">'+starsHtml(st)+'</span>'+
+        '<span class="m-reward">'+(st?Math.round(m.reward*.25):m.reward)+
+        ' moedas</span></button>';
+    }
+    html+='</div></div>';
+  }
+  state='ready';
+  showOverlay('CARREIRA',html,[
+    {label:IC.home+'Voltar ao menu',action:showIntro},
+    {label:IC.garage+'Garagem',cls:'garage-b',
+     action:function(){showGarage();}}],'career');
+  panel.querySelectorAll('.mission-btn[data-mission]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var idx=parseInt(b.getAttribute('data-mission'),10);
+      if(missionUnlocked(idx))startMission(idx);
+    });
+  });
+  /* rola até a próxima fase aberta */
+  var nextBtn=panel.querySelector('.mission-btn:not(:disabled):not(.done)');
+  if(nextBtn&&nextBtn.scrollIntoView)
+    setTimeout(function(){nextBtn.scrollIntoView({block:'center'});},60);
+}
+function startMission(i){
+  CAREER.current=i;
+  GAME_MODE='carreira';syncModeSelectors();
+  try{ensureAudio();sfx('click');}catch(e){}
+  restartGame();
+}
+function missionEnd(success,reason){
+  if(!g||!g.mission||g.missionEnded)return;
+  g.missionEnded=true;
+  var m=g.mission,idx=g.missionIdx;
+  state='over';engineStop();saveProgress(true);
+  if(success){
+    var first=missionStars(idx)===0;
+    var reward=first?m.reward:Math.round(m.reward*.25);
+    earnRun(reward);
+    var stars=1+(g.crashes===0?1:0)+((m.par&&g.time<=m.par)?1:0);
+    if(stars>missionStars(idx))PROGRESS.career.stars[idx]=stars;
+    if(idx+2>PROGRESS.career.unlocked)
+      PROGRESS.career.unlocked=Math.min(40,idx+2);
+    saveProgress(true);updateCoinUI();
+    sfx('power');buzz([35,40,35]);
+    burst(W/2,H*.42,'#fbbf24',46,360,5,1);
+    var btns=[];
+    if(idx<39)btns.push({label:IC.play+'Próxima fase '+(idx+2),
+      sub:MISSIONS[idx+1].title,primary:true,
+      action:function(){startMission(idx+1);}});
+    btns.push({label:IC.restart+'Repetir fase',
+      action:function(){startMission(idx);}});
+    btns.push({label:'Todas as fases',action:openCareer});
+    btns.push({label:IC.garage+'Garagem',
+      sub:coinBalanceLabel()+' moedas',action:function(){showGarage();}});
+    showOverlay('FASE '+(idx+1)+' FECHADA!',
+      '<div class="career-stars-big">'+starsHtml(stars,true)+'</div>'+
+      '<p><strong>'+DISTRICTS[m.chapter].name+'</strong> · '+m.title+
+      ' em '+g.time.toFixed(1).replace('.',',')+'s'+
+      (g.crashes===0?', sem bater':', '+g.crashes+' batida(s)')+'.</p>'+
+      '<p>'+IC.coin+' <strong>+'+fmt(reward)+' moedas</strong>'+
+      (first?'':' (repetição paga 25%)')+
+      ' · saldo na garagem: <strong>'+fmt(PROGRESS.coins)+'</strong></p>',
+      btns,'career');
+  }else{
+    sfx('lose');buzz([50,40,80]);
+    showOverlay('FASE '+(idx+1)+' NÃO FOI',
+      '<p><strong>'+DISTRICTS[m.chapter].name+'</strong> · '+m.title+'</p>'+
+      '<p>'+reason+' Contador: <strong>'+
+      Math.min(missionProg(),m.target)+'/'+m.target+'</strong>. '+
+      'Tenta de novo — sem punição.</p>'+
+      '<p>'+IC.coin+' moedas da tentativa ficam na garagem: <strong>'+
+      fmt(PROGRESS.coins)+'</strong></p>',
+      [{label:IC.restart+'Tentar de novo',primary:true,
+        action:function(){startMission(idx);}},
+       {label:'Todas as fases',action:openCareer},
+       {label:IC.home+'Voltar ao menu',action:showIntro}],'career');
+  }
+}
+function updateMission(dt){
+  if(!g||!g.mission||g.missionEnded||state!=='playing')return;
+  var m=g.mission;
+  g.mTop=Math.max(g.mTop||0,g.speed);
+  if(missionProg()>=m.target){missionEnd(true);return;}
+  if(m.noCrash&&g.crashes>0){
+    missionEnd(false,'Bateu — essa fase é sem encostar em nada.');return;
+  }
+  if(m.time&&g.time>m.time){
+    missionEnd(false,'O relógio zerou antes do objetivo.');return;
+  }
+  if(m.distLimit&&(g.dist-g.mStart)>m.distLimit){
+    missionEnd(false,'Passou da distância da fase sem fechar o objetivo.');
+  }
+}
+
 /* batida forte (veículo, parede, cone de blitz): conta no
    contador; ao passar da resistência do carro ele quebra e
    não acelera mais (Uno aguenta 2, Opala aguenta 5).
@@ -9036,6 +9443,10 @@ function closeGarage(){
   hideOverlay();
 }
 function gameOver(){
+  if(g&&g.mission&&!g.missionEnded){
+    missionEnd(false,currentCar().name+' quebrou no meio da fase.');
+    return;
+  }
   state='over';setRecord('racer',g.score);engineStop();saveProgress(true);
   crashSound(true);buzz([50,40,80]);setTimeout(function(){sfx('lose');},320);
   shake=reducedMotion?0:13;
@@ -9058,8 +9469,9 @@ function gameOver(){
 GAMES.racer={
   title:'De Pinote',
   intro:'<p>Corre de pinote pelo Recife começando no carro mais paia possível — <strong>Uno Mille sem escada</strong> — e monta tua garagem: <strong>escada no teto</strong> é o primeiro upgrade, depois Palio, Fuscão azul, HB20, Polo, Dolphin Mini, Song Plus, Opala (torra o nitro ligeiro), <strong>Civicão, carro de chefe</strong>, e Seal no topo. Na <strong>Garagem</strong> dá pra <strong>girar o carro arrastando</strong>, igual à câmera em jogo. A rota: <strong>Boa Viagem → Av. Guararapes → Ponte do Galo → Av. Conde da Boa Vista → Ponte Maurício de Nassau → Marco Zero → Rua da Moeda → Ponte do Janga</strong>, a obra que não termina nunca. <strong>Mago Chefe, Nêgo Fumaça, Japa Peso, Roba Cena e Mascote Seaway</strong> largam junto disputando posição (ultrapassar paga moeda) e no caminho rolam <strong>eventos</strong>: blitz, entrega contra o relógio e racha valendo aposta.</p><p><strong>Paisagem:</strong> celular deitado, tela cheia &nbsp;·&nbsp; <strong>No PC:</strong> segure <kbd>W</kbd>/<kbd>↑</kbd> pra acelerar (soltou, reduz), <kbd>←</kbd><kbd>→</kbd> dirige/contraesterça, <kbd>Shift</kbd> nitro, <kbd>Espaço</kbd> drift, <kbd>↓</kbd> freia · <kbd>E</kbd> buzina — segure pra buzinar (o trânsito abre) · <strong>No celular:</strong> segure o botão verde <strong>Acelera</strong> · scroll do mouse ou pinça na pista aproxima/afasta a câmera · <strong>botão direito do mouse + arrastar</strong> (PC) ou <strong>arrastar o dedo na pista</strong> (celular) olha pros lados/atrás, soltou volta</p>',
-  hint:'segure <kbd>W</kbd>/<kbd>↑</kbd> pra acelerar (soltou, freio motor) · <kbd>←</kbd><kbd>→</kbd> dirige · <kbd>Shift</kbd> nitro · <kbd>Espaço</kbd> drift · <kbd>↓</kbd> freia · botão direito do mouse + arrastar (PC) ou arrastar o dedo na pista (celular) olha pros lados · botão verde Acelera',
+  hint:'<strong>Carreira:</strong> 40 fases curtas por distrito, objetivo com contador na tela · segure <kbd>W</kbd>/<kbd>↑</kbd> pra acelerar (soltou, freio motor) · <kbd>←</kbd><kbd>→</kbd> dirige · <kbd>Shift</kbd> nitro · <kbd>Espaço</kbd> drift · <kbd>↓</kbd> freia · botão direito do mouse + arrastar (PC) ou arrastar o dedo na pista (celular) olha pros lados · botão verde Acelera',
   openGarage:function(){showGarage();},
+  openCareer:function(){openCareer();},
   menuCam:function(){
     if(!R||!g||!g.ok)return;
     var fs=!!(document.fullscreenElement||document.webkitFullscreenElement);
@@ -9081,7 +9493,13 @@ GAMES.racer={
   },
   onPause:function(){engineStop();saveProgress(true);},
   onStart:function(){
-    if(g&&g.dist<5){
+    if(g&&g.mission&&g.time<.1){
+      g.banner='FASE '+(g.missionIdx+1)+' · '+DISTRICTS[g.mission.chapter].name;
+      g.bannerSub=g.mission.title+' · vale '+g.mission.reward+' moedas';
+      g.bannerT=3.4;
+      try{ensureAudio();if(audioCtx&&R&&!R.engine)engineStart();ignitionSound();}
+      catch(e){}
+    }else if(g&&g.dist<5){
       g.banner=g.mode==='racha'?'RACHA · VALENDO!':
         (g.mode==='treino'?'TREINAMENTO':'INFINITO · VALENDO!');
       g.bannerSub=g.mode==='racha'?
@@ -9188,7 +9606,12 @@ GAMES.racer={
   },
   init:function(){
     setHud([['Pontos','0','score'],['Velocidade','0 km/h','speed'],['Distância','0,00 km','dist'],['Blindagem',IC.shield+IC.shield+IC.shield,'hull']]);
-    g={px:0,vx:0,heading:0,steerVis:0,steerInput:0,steerVel:0,latAccel:0,accelSm:0,gear:0,shiftCut:0,hornCd:0,hornPulse:0,speedDisp:0,nitroDisp:70,speedAcc:0,speed:0,dist:0,score:0,hull:currentCar().hull,nitro:70,nitroOn:false,
+    var mission=(GAME_MODE==='carreira'&&CAREER.current>=0)?
+      MISSIONS[CAREER.current]:null;
+    var startDist=mission?mission.chapter*DISTRICT_LEN+30:0;
+    g={px:0,vx:0,heading:0,steerVis:0,steerInput:0,steerVel:0,latAccel:0,accelSm:0,gear:0,shiftCut:0,hornCd:0,hornPulse:0,speedDisp:mission?75:0,nitroDisp:70,speedAcc:0,speed:mission?75:0,dist:startDist,score:0,hull:currentCar().hull,nitro:70,nitroOn:false,
+       mission:mission,missionIdx:mission?CAREER.current:-1,
+       missionEnded:false,mStart:startDist,mPass:0,mCoins:0,mDrift:0,mTop:0,
        spawnT:.9,coinT:2.2,time:0,nearMisses:0,flash:0,invuln:0,braking:false,ok:false,throttle:0,throttleSm:0,coasting:false,
        bolt:0,nextBolt:rand(6,13),targetSpeed:0,
        drift:0,driftAngle:0,driftAngVel:0,driftChain:0,driftCombo:1,driftTime:0,
@@ -9201,7 +9624,8 @@ GAMES.racer={
        grip:.86,weatherToast:'',weatherToastSub:'',weatherToastT:0,
        kick:0,whoosh:0,flame:0,rainTravel:0,rainFall:0,
        sprayAcc:0,smokeAcc:0,flameAcc:0,skidLast:{},
-       dp:districtInfo(0),districtIdx:0,objProg:0,objDone:false,
+       dp:districtInfo(startDist),
+       districtIdx:mission?mission.chapter:0,objProg:0,objDone:false,
        runCoins:0,coinFrac:0,mode:GAME_MODE,crashes:0,broken:false,brokenT:0,
        toasts:[],position:5,overtakes:0,eventsWon:0,
        event:null,eventNextT:GAME_MODE==='racha'?9:15,eventIdx:0,
@@ -9255,11 +9679,15 @@ GAMES.racer={
     if(dp.idx!==prevIdx&&g.dist>20){
       g.districtIdx=dp.idx;g.objProg=0;g.objDone=false;
       g.score+=500;g.nitro=Math.min(100,g.nitro+35);
+      if(g.mission){/* fase segue no distrito seguinte sem banner */}
+      else{
       g.banner=dp.name;
       g.bannerSub=dp.line+' · +500 pts';
       g.bannerT=3.4;sfx('power');buzz(35);syncHud();
+      }
     }
     updateWeather(dt);
+    if(g.mission){updateMission(dt);if(state!=='playing')return;}
     /* ---------- velocidade, nitro e drift com custo real ----------
        Drift não é mais vantagem gratuita: entra virando, exige
        contraesterço pra segurar no ângulo doce, perde velocidade
@@ -9717,28 +10145,39 @@ GAMES.racer={
     var dayEvery=R.quality===2?2:(R.quality===1?3:6);
     if(R.frameCount%dayEvery===0)safe('daycycle',applyDayCycle);
     if(R.water){
-      R.water.visible=dp.bridge>.03;
-      R.waterMat.opacity=dp.bridge*.85;
-      R.waterMat.map.offset.y+=dz*.012;
-      R.water.position.x=roadOffset(140)*.65;
-      R.water.position.y=-2.7+elevDiff(90)*.5;
+      var wOn=dp.bridge>.03;
+      R.water.visible=wOn;
+      R.waterMat.opacity=dp.bridge*.97;
+      R.waterMat.map.offset.y+=dz/12.7;
+      R.waterMat.map.offset.x+=dt*.006;
+      if(R.waterShine){
+        R.waterShine.visible=wOn;
+        R.waterShineMat.opacity=dp.bridge*(.06+.1*R.dayEff+.12*R.sunset);
+        R.waterShineMat.map.offset.y+=dz/23.7+dt*.01;
+        R.waterShineMat.color.copy(R.waterDay).lerp(R.sunsetCol,R.sunset*.55)
+          .lerp(dp.accent2,R.nightGlow*.3);
+      }
+      if(R.banks)R.banks.forEach(function(bk,i){
+        bk.visible=wOn;R.bankMats[i].opacity=dp.bridge;});
     }
     if(R.sea){ /* mar de Boa Viagem já aparece na aproximação */
       var beachAmt=Math.max(dp.beach||0,segIdxAt(g.dist+130)===0?.9:0);
       R.sea.visible=R.sand.visible=beachAmt>.03;
       R.seaMat.opacity=beachAmt*.92;
       R.sand.material.opacity=beachAmt;
-      R.seaMat.map.offset.y+=dz*.008;
+      R.seaMat.map.offset.y+=dz/11.3;
     }
     /* na ponte o chão urbano some e o rio aparece dos dois lados
        (skyline fica do outro lado, guard-rail marca a borda) */
     if(R.groundMat){
-      var go=1-dp.bridge*.95;
+      var go=1-dp.bridge*.985;
       var gTrans=go<.999;
       if(R.groundMat.transparent!==gTrans){
         R.groundMat.transparent=gTrans;R.groundMat.needsUpdate=true;
       }
       R.groundMat.opacity=go;
+      /* sem isto o chão transparente tampa o rio na profundidade */
+      R.groundMat.depthWrite=go>.35;
     }
     if(!R.lampAhead||R.frameCount-R.lampAheadFrame>=6){
       R.lampAheadFrame=R.frameCount;
@@ -9807,7 +10246,7 @@ GAMES.racer={
     }
     /* exposição adaptativa: entra no túnel escurecendo suave, sai
        sem clarão; relâmpago e nitro puxam um pouco pra baixo */
-    var expTarget=clamp(lerp(dp.exposure,.86,R.dayEff)*g.weather.exposure*(1-boltFlash*.14)*(g.nitroOn?.99:1),.76,1.02);
+    var expTarget=clamp(lerp(dp.exposure,.82,R.dayEff)*g.weather.exposure*(1-boltFlash*.14)*(g.nitroOn?.99:1),.74,1.02);
     R.exposure=lerp(R.exposure,expTarget,1-Math.exp(-dt*1.7));
     R.renderer.toneMappingExposure=R.exposure;
     if(R.bloom){
@@ -9857,7 +10296,8 @@ GAMES.racer={
       R.rainMat.uniforms.uFall.value=g.rainFall;
       R.rainMat.uniforms.uPx.value=g.px;
       R.rainMat.uniforms.uSpeed.value=clamp(speedT+(g.nitroOn?.3:0),0,1.25);
-      R.rainMat.uniforms.uAlpha.value=(inTunnelSeg(g.dist,0)?Math.min(g.weather.rain*dp.rain,.05):g.weather.rain*dp.rain)*(.92+.38*(1-R.dayEff));
+      R.rainMat.uniforms.uAlpha.value=(inTunnelSeg(g.dist,0)?Math.min(g.weather.rain*dp.rain,.05):g.weather.rain*dp.rain)*(.95+.3*(1-R.dayEff));
+      R.rainMat.uniforms.uDay.value=R.dayEff||0;
       R.rainMat.uniforms.uPixelRatio.value=R.renderer.getPixelRatio();
     }
     var qRate=R.quality===2?1:(R.quality===1?.85:.42);
@@ -9963,7 +10403,7 @@ GAMES.racer={
       if(Math.abs(cn.z)<2.7&&Math.abs(cn.x-g.px)<1.55){
         cn.active=false;cn.grp.visible=false;
         g.score+=90;g.nitro=Math.min(100,g.nitro+9);sfx('coin');
-        earnRun(6);
+        earnRun(6);if(g.mission)g.mCoins=(g.mCoins||0)+1;
         addObjective('coins',1);
         floater(W/2+(cn.x-g.px)*44,H*.58,'+6 moedas','#fde68a');syncHud();
       }
@@ -10193,6 +10633,7 @@ GAMES.racer={
         Math.abs(Math.sin(g.driftAngle))*.55;
       if(!contacted&&!car.passed&&car.z>hitZ+.4){
         car.passed=true;g.score+=40;
+        if(g.mission&&g.speed>25)g.mPass=(g.mPass||0)+1;
         if(dx<3.35){
           g.whoosh=1;
           whooshSound(Math.sign(car.x-g.px)||1,clamp(g.speed/215,.4,1.35));
@@ -10399,14 +10840,17 @@ GAMES.racer={
       c.strokeStyle='rgba(251,191,36,.32)';c.lineWidth=1.2;rr(c,12,12,dwC,46,12);c.stroke();
       c.textAlign='left';
       c.fillStyle='#fde68a';c.font='700 13.5px "Chakra Petch",sans-serif';
-      c.fillText(g.dp.name+(g.dp.lap>0?' · volta '+(g.dp.lap+1):'')+
+      c.fillText(g.mission?('FASE '+(g.missionIdx+1)+' · '+
+          DISTRICTS[g.mission.chapter].name):
+        (g.dp.name+(g.dp.lap>0?' · volta '+(g.dp.lap+1):''))+
         (pinfoC?'   '+pinfoC.rank+'º/'+pinfoC.total:''),22,30,dwC-20);
       c.fillStyle=g.objDone?'#6ee7b7':'rgba(199,208,242,.92)';
       c.font='600 11.5px "Archivo",sans-serif';
-      c.fillText(g.objDone?'Corre feito!':objLabel(),22,47,dwC-20);
+      c.fillText(g.objDone&&!g.mission?'Corre feito!':objLabel(),22,47,dwC-20);
       c.fillStyle='rgba(255,255,255,.16)';rr(c,22,52,dwC-20,3.5,2);c.fill();
       c.fillStyle='rgba(251,191,36,.9)';
-      rr(c,22,52,(dwC-20)*clamp(g.dp.prog,0,1),3.5,2);c.fill();
+      rr(c,22,52,(dwC-20)*clamp(g.mission?
+        missionProg()/g.mission.target:g.dp.prog,0,1),3.5,2);c.fill();
       var evC=eventHud();
       var modeC=GAME_MODES[g.mode].label+
         (evC?' · '+evC.title:'');
@@ -10416,7 +10860,7 @@ GAMES.racer={
       c.strokeStyle=evC?evC.color:'rgba(255,255,255,.2)';c.lineWidth=1.1;
       rr(c,12,64,mwC,26,9);c.stroke();
       c.fillStyle=g.broken?'#fb7185':(g.mode==='racha'?'#f9a8d4':
-        (g.mode==='treino'?'#67e8f9':'#fde68a'));
+        (g.mode==='treino'?'#67e8f9':(g.mode==='carreira'?'#6ee7b7':'#fde68a')));
       c.fillText(modeC,21,81);
       for(var ciC=0;ciC<currentCar().hull;ciC++){
         c.beginPath();c.arc(21+c.measureText(modeC).width+13+ciC*13,77,4.2,0,7);
@@ -10436,19 +10880,23 @@ GAMES.racer={
       c.strokeStyle='rgba(251,191,36,.45)';c.lineWidth=1.5;rr(c,14,14,dw,78,14);c.stroke();
       c.textAlign='left';
       c.fillStyle='#fde68a';c.font='700 15px "Chakra Petch",sans-serif';
-      c.fillText(g.dp.name+(g.dp.lap>0?' · volta '+(g.dp.lap+1):''),26,36,dw-24);
+      c.fillText(g.mission?('FASE '+(g.missionIdx+1)+' · '+
+          DISTRICTS[g.mission.chapter].name):
+        (g.dp.name+(g.dp.lap>0?' · volta '+(g.dp.lap+1):'')),26,36,dw-24);
       c.fillStyle='rgba(255,255,255,.18)';rr(c,26,44,dw-24,7,4);c.fill();
-      c.fillStyle='#fbbf24';rr(c,26,44,(dw-24)*clamp(g.dp.prog,0,1),7,4);c.fill();
+      c.fillStyle='#fbbf24';
+      rr(c,26,44,(dw-24)*clamp(g.mission?
+        missionProg()/g.mission.target:g.dp.prog,0,1),7,4);c.fill();
       c.fillStyle=g.objDone?'#6ee7b7':'#c7d0f2';
       c.font='600 13px "Archivo",sans-serif';
-      c.fillText(g.objDone?(g.mode==='treino'?'Corre feito!':'Corre feito! +60 pra conta'):objLabel(),26,66,dw-24);
+      c.fillText(g.objDone&&!g.mission?(g.mode==='treino'?'Corre feito!':'Corre feito! +60 pra conta'):objLabel(),26,66,dw-24);
       /* modo ativo + contador de batidas */
       var modeTxt=GAME_MODES[g.mode].label+
         (g.mode==='treino'?' · batidas '+(g.crashes||0)+' (não quebra)':
          ' · batidas '+(g.crashes||0)+'/'+currentCar().hull);
       c.font='700 12px "Chakra Petch",sans-serif';
       c.fillStyle=g.broken?'#fb7185':(g.mode==='racha'?'#f9a8d4':
-        (g.mode==='treino'?'#67e8f9':'#fde68a'));
+        (g.mode==='treino'?'#67e8f9':(g.mode==='carreira'?'#6ee7b7':'#fde68a')));
       c.fillText(modeTxt,26,84,dw-24);
       for(var ci2=0;ci2<currentCar().hull;ci2++){
         c.beginPath();c.arc(26+c.measureText(modeTxt).width+14+ci2*15,80,5,0,7);
